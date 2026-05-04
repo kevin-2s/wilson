@@ -1,0 +1,46 @@
+.KSMC_Input__wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.KSMC_Input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  border: 2px solid var(--KSMC_color-borde);
+  border-radius: var(--KSMC_radio-borde);
+  background-color: var(--KSMC_color-blanco);
+  color: var(--KSMC_color-texto);
+  transition: all 0.2s ease;
+}
+
+.KSMC_Input:focus {
+  outline: none;
+  border-color: var(--KSMC_color-acento);
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.2);
+}
+
+.KSMC_Input::placeholder {
+  color: var(--KSMC_color-texto-claro);
+}
+
+.KSMC_Input:disabled {
+  background-color: #edf2f7;
+  cursor: not-allowed;
+}
+
+.KSMC_Input--error {
+  border-color: var(--KSMC_color-peligro);
+}
+
+.KSMC_Input--error:focus {
+  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.2);
+}
+
+.KSMC_Input__error {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--KSMC_color-peligro);
+}

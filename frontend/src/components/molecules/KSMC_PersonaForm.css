@@ -1,0 +1,31 @@
+.KSMC_PersonaForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.KSMC_PersonaForm__fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .KSMC_PersonaForm__fila {
+    grid-template-columns: 1fr;
+  }
+}
+
+.KSMC_PersonaForm__grupo {
+  display: flex;
+  flex-direction: column;
+}
+
+.KSMC_PersonaForm__acciones {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--KSMC_color-borde);
+}

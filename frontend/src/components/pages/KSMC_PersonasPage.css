@@ -1,0 +1,63 @@
+.KSMC_PersonasPage {
+  max-width: 1200px;
+}
+
+.KSMC_PersonasPage__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.KSMC_PersonasPage__titulo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--KSMC_color-primario);
+}
+
+@media (max-width: 768px) {
+  .KSMC_PersonasPage__encabezado {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+.KSMC_PersonasPage__busqueda {
+  margin-bottom: 24px;
+}
+
+.KSMC_PersonasPage__mensaje {
+  padding: 12px 16px;
+  border-radius: var(--KSMC_radio-borde);
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.KSMC_PersonasPage__mensaje--exito {
+  background-color: rgba(56, 161, 105, 0.1);
+  color: #276749;
+  border: 1px solid rgba(56, 161, 105, 0.3);
+}
+
+.KSMC_PersonasPage__mensaje--error {
+  background-color: rgba(229, 62, 62, 0.1);
+  color: #9b2c2c;
+  border: 1px solid rgba(229, 62, 62, 0.3);
+}
+
+.KSMC_PersonasPage__cargando {
+  text-align: center;
+  padding: 40px;
+  color: var(--KSMC_color-texto-claro);
+  font-size: 1.1rem;
+}
+
+.KSMC_PersonasPage__subtitulo {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--KSMC_color-primario);
+  margin-bottom: 16px;
+}
+

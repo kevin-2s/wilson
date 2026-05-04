@@ -1,0 +1,136 @@
+.KSMC_CuotasPage__titulo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--KSMC_color-primario);
+  margin-bottom: 24px;
+}
+
+.KSMC_CuotasPage__mensaje {
+  padding: 12px 16px;
+  border-radius: var(--KSMC_radio-borde);
+  margin-bottom: 16px;
+}
+
+.KSMC_CuotasPage__mensaje--exito {
+  background-color: rgba(56, 161, 105, 0.1);
+  color: #276749;
+  border: 1px solid rgba(56, 161, 105, 0.3);
+}
+
+.KSMC_CuotasPage__mensaje--error {
+  background-color: rgba(229, 62, 62, 0.1);
+  color: #9b2c2c;
+  border: 1px solid rgba(229, 62, 62, 0.3);
+}
+
+.KSMC_CuotasPage__resumen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.KSMC_CuotasPage__card {
+  padding: 24px;
+  border-radius: var(--KSMC_radio-borde);
+  text-align: center;
+  box-shadow: var(--KSMC_sombra);
+}
+
+.KSMC_CuotasPage__card--pendiente {
+  background: linear-gradient(135deg, #ebf8ff, #bee3f8);
+}
+
+.KSMC_CuotasPage__card--pagada {
+  background: linear-gradient(135deg, #f0fff4, #c6f6d5);
+}
+
+.KSMC_CuotasPage__card--vencida {
+  background: linear-gradient(135deg, #fff5f5, #fed7d7);
+}
+
+.KSMC_CuotasPage__card-numero {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--KSMC_color-primario);
+}
+
+.KSMC_CuotasPage__card-label {
+  font-size: 0.9rem;
+  color: var(--KSMC_color-texto-claro);
+  font-weight: 600;
+}
+
+.KSMC_CuotasPage__busqueda {
+  margin-bottom: 24px;
+  max-width: 300px;
+}
+
+.KSMC_CuotasTable__container {
+  overflow-x: auto;
+  background-color: var(--KSMC_color-blanco);
+  border-radius: var(--KSMC_radio-borde);
+  box-shadow: var(--KSMC_sombra);
+}
+
+.KSMC_CuotasTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.KSMC_CuotasTable th,
+.KSMC_CuotasTable td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--KSMC_color-borde);
+}
+
+.KSMC_CuotasTable th {
+  background-color: var(--KSMC_color-primario);
+  color: var(--KSMC_color-blanco);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.KSMC_CuotasTable tr:hover {
+  background-color: rgba(49, 130, 206, 0.05);
+}
+
+.KSMC_CuotasTable__estado {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.KSMC_CuotasTable__estado--pendiente {
+  background-color: rgba(214, 158, 46, 0.1);
+  color: #d69e2e;
+}
+
+.KSMC_CuotasTable__estado--pagada {
+  background-color: rgba(56, 161, 105, 0.1);
+  color: #38a169;
+}
+
+.KSMC_CuotasTable__estado--vencida {
+  background-color: rgba(229, 62, 62, 0.1);
+  color: #e53e3e;
+}
+
+.KSMC_CuotasPage__cargando {
+  text-align: center;
+  padding: 40px;
+  color: var(--KSMC_color-texto-claro);
+}
+
+@media (max-width: 768px) {
+  .KSMC_CuotasPage__resumen {
+    grid-template-columns: 1fr;
+  }
+}

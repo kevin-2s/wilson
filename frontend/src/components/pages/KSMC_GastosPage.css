@@ -1,0 +1,165 @@
+.KSMC_GastosPage {
+  max-width: 1200px;
+}
+
+.KSMC_GastosPage__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.KSMC_GastosPage__titulo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--KSMC_color-primario);
+}
+
+.KSMC_GastosPage__mensaje {
+  padding: 12px 16px;
+  border-radius: var(--KSMC_radio-borde);
+  margin-bottom: 16px;
+}
+
+.KSMC_GastosPage__mensaje--exito {
+  background-color: rgba(56, 161, 105, 0.1);
+  color: #276749;
+  border: 1px solid rgba(56, 161, 105, 0.3);
+}
+
+.KSMC_GastosPage__mensaje--error {
+  background-color: rgba(229, 62, 62, 0.1);
+  color: #9b2c2c;
+  border: 1px solid rgba(229, 62, 62, 0.3);
+}
+
+.KSMC_GastosForm__container {
+  background: var(--KSMC_color-blanco);
+  border-radius: var(--KSMC_radio-borde);
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--KSMC_sombra);
+}
+
+.KSMC_GastosForm__fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+
+.KSMC_GastosForm__grupo {
+  display: flex;
+  flex-direction: column;
+}
+
+.KSMC_GastosForm__acciones {
+  display: flex;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--KSMC_color-borde);
+}
+
+.KSMC_GastosPage__resumen {
+  margin-bottom: 24px;
+}
+
+.KSMC_GastosPage__card {
+  display: inline-block;
+  padding: 24px 48px;
+  border-radius: var(--KSMC_radio-borde);
+  text-align: center;
+  background: linear-gradient(135deg, #fff5f5, #fed7d7);
+  box-shadow: var(--KSMC_sombra);
+}
+
+.KSMC_GastosPage__card-numero {
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--KSMC_color-primario);
+}
+
+.KSMC_GastosPage__card-label {
+  font-size: 0.9rem;
+  color: var(--KSMC_color-texto-claro);
+  font-weight: 600;
+}
+
+.KSMC_GastosTable__container {
+  overflow-x: auto;
+  background-color: var(--KSMC_color-blanco);
+  border-radius: var(--KSMC_radio-borde);
+  box-shadow: var(--KSMC_sombra);
+}
+
+.KSMC_GastosTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.KSMC_GastosTable th,
+.KSMC_GastosTable td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--KSMC_color-borde);
+}
+
+.KSMC_GastosTable th {
+  background-color: var(--KSMC_color-primario);
+  color: var(--KSMC_color-blanco);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.KSMC_GastosTable tr:hover {
+  background-color: rgba(49, 130, 206, 0.05);
+}
+
+.KSMC_GastosPage__cargando {
+  text-align: center;
+  padding: 40px;
+  color: var(--KSMC_color-texto-claro);
+}
+
+@media (max-width: 768px) {
+  .KSMC_GastosForm__fila { grid-template-columns: 1fr; }
+}
+
+.KSMC_GastosTable__tipo {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.KSMC_GastosTable__tipo--operativo {
+  background-color: rgba(66, 153, 225, 0.1);
+  color: #2b6cb0;
+}
+
+.KSMC_GastosTable__tipo--administrativo {
+  background-color: rgba(128, 90, 213, 0.1);
+  color: #6b46c1;
+}
+
+.KSMC_GastosTable__tipo--logistico {
+  background-color: rgba(237, 137, 54, 0.1);
+  color: #c05621;
+}
+
+.KSMC_GastosTable__tipo--marketing {
+  background-color: rgba(237, 100, 166, 0.1);
+  color: #b83280;
+}
+
+.KSMC_GastosTable__tipo--otro {
+  background-color: rgba(160, 174, 192, 0.1);
+  color: #4a5568;
+}
+

@@ -1,0 +1,184 @@
+.KSMC_ReportesPage {
+  max-width: 1200px;
+}
+
+.KSMC_ReportesPage__titulo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--KSMC_color-primario);
+  margin-bottom: 24px;
+}
+
+.KSMC_ReportesPage__mensaje {
+  padding: 12px 16px;
+  border-radius: var(--KSMC_radio-borde);
+  margin-bottom: 16px;
+}
+
+.KSMC_ReportesPage__mensaje--exito {
+  background-color: rgba(56, 161, 105, 0.1);
+  color: #276749;
+  border: 1px solid rgba(56, 161, 105, 0.3);
+}
+
+.KSMC_ReportesPage__mensaje--error {
+  background-color: rgba(229, 62, 62, 0.1);
+  color: #9b2c2c;
+  border: 1px solid rgba(229, 62, 62, 0.3);
+}
+
+.KSMC_ReportesPage__filtro {
+  margin-bottom: 24px;
+}
+
+.KSMC_ReportesPage__filtro-filas {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.KSMC_ReportesPage__grupo {
+  display: flex;
+  flex-direction: column;
+}
+
+.KSMC_ReportesPage__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.KSMC_ReportesPage__card {
+  padding: 24px;
+  border-radius: var(--KSMC_radio-borde);
+  text-align: center;
+  box-shadow: var(--KSMC_sombra);
+  background: var(--KSMC_color-blanco);
+}
+
+.KSMC_ReportesPage__card--azul {
+  background: linear-gradient(135deg, #ebf8ff, #bee3f8);
+}
+
+.KSMC_ReportesPage__card--verde {
+  background: linear-gradient(135deg, #f0fff4, #c6f6d5);
+}
+
+.KSMC_ReportesPage__card--amarillo {
+  background: linear-gradient(135deg, #fffff0, #fefcbf);
+}
+
+.KSMC_ReportesPage__card--rojo {
+  background: linear-gradient(135deg, #fff5f5, #fed7d7);
+}
+
+.KSMC_ReportesPage__card-numero {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--KSMC_color-primario);
+}
+
+.KSMC_ReportesPage__card-label {
+  font-size: 0.85rem;
+  color: var(--KSMC_color-texto-claro);
+  font-weight: 600;
+}
+
+.KSMC_ReportesPage__subtitulo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--KSMC_color-primario);
+  margin-bottom: 16px;
+}
+
+.KSMC_ReportesPage__flujo {
+  margin-bottom: 32px;
+  background: var(--KSMC_color-blanco);
+  padding: 24px;
+  border-radius: var(--KSMC_radio-borde);
+  box-shadow: var(--KSMC_sombra);
+}
+
+.KSMC_ReportesPage__flujo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.KSMC_ReportesPage__flujo-item {
+  padding: 20px;
+  border-radius: var(--KSMC_radio-borde);
+  text-align: center;
+}
+
+.KSMC_ReportesPage__flujo-item--ingreso {
+  background: rgba(56, 161, 105, 0.1);
+}
+
+.KSMC_ReportesPage__flujo-item--egreso {
+  background: rgba(229, 62, 62, 0.1);
+}
+
+.KSMC_ReportesPage__flujo-item--gasto {
+  background: rgba(214, 158, 46, 0.1);
+}
+
+.KSMC_ReportesPage__flujo-item--positivo {
+  background: rgba(56, 161, 105, 0.15);
+}
+
+.KSMC_ReportesPage__flujo-item--negativo {
+  background: rgba(229, 62, 62, 0.15);
+}
+
+.KSMC_ReportesPage__flujo-item span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--KSMC_color-texto-claro);
+  margin-bottom: 8px;
+}
+
+.KSMC_ReportesPage__flujo-item strong {
+  font-size: 1.5rem;
+  color: var(--KSMC_color-primario);
+}
+
+.KSMC_ReportesPage__mora {
+  margin-bottom: 32px;
+}
+
+.KSMC_ReportesPage__mora-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.KSMC_ReportesPage__mora-card {
+  background: linear-gradient(135deg, #fff5f5, #fed7d7);
+  padding: 20px;
+  border-radius: var(--KSMC_radio-borde);
+  box-shadow: var(--KSMC_sombra);
+}
+
+.KSMC_ReportesPage__mora-card p {
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.KSMC_ReportesPage__mora-card strong {
+  color: var(--KSMC_color-primario);
+}
+
+.KSMC_ReportesPage__cargando {
+  text-align: center;
+  padding: 60px;
+  font-size: 1.2rem;
+  color: var(--KSMC_color-texto-claro);
+}
+
+@media (max-width: 768px) {
+  .KSMC_ReportesPage__filtro-filas { flex-direction: column; }
+  .KSMC_ReportesPage__flujo-grid { grid-template-columns: repeat(2, 1fr); }
+}

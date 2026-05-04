@@ -1,0 +1,56 @@
+.KSMC_Modal__overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.KSMC_Modal__contenido {
+  background-color: var(--KSMC_color-blanco);
+  border-radius: var(--KSMC_radio-borde);
+  box-shadow: var(--KSMC_sombra-hover);
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.KSMC_Modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--KSMC_color-borde);
+}
+
+.KSMC_Modal__titulo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--KSMC_color-primario);
+}
+
+.KSMC_Modal__cerrar {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--KSMC_color-texto-claro);
+  line-height: 1;
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+.KSMC_Modal__cerrar:hover {
+  color: var(--KSMC_color-texto);
+}
+
+.KSMC_Modal__cuerpo {
+  padding: 24px;
+}

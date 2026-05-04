@@ -1,0 +1,89 @@
+.KSMC_Button {
+  font-family: inherit;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--KSMC_radio-borde);
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.KSMC_Button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--KSMC_sombra-hover);
+}
+
+.KSMC_Button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.KSMC_Button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.KSMC_Button--primario {
+  background-color: var(--KSMC_color-primario);
+  color: var(--KSMC_color-blanco);
+}
+
+.KSMC_Button--primario:hover:not(:disabled) {
+  background-color: var(--KSMC_color-secundario);
+}
+
+.KSMC_Button--secundario {
+  background-color: var(--KSMC_color-acento);
+  color: var(--KSMC_color-blanco);
+}
+
+.KSMC_Button--secundario:hover:not(:disabled) {
+  background-color: var(--KSMC_color-secundario);
+}
+
+.KSMC_Button--exito {
+  background-color: var(--KSMC_color-exito);
+  color: var(--KSMC_color-blanco);
+}
+
+.KSMC_Button--peligro {
+  background-color: var(--KSMC_color-peligro);
+  color: var(--KSMC_color-blanco);
+}
+
+.KSMC_Button--peligro:hover:not(:disabled) {
+  background-color: #c53030;
+}
+
+.KSMC_Button--advertencia {
+  background-color: var(--KSMC_color-advertencia);
+  color: var(--KSMC_color-blanco);
+}
+
+.KSMC_Button--texto {
+  background-color: transparent;
+  color: var(--KSMC_color-acento);
+  padding: 4px 8px;
+}
+
+.KSMC_Button--texto:hover:not(:disabled) {
+  background-color: rgba(49, 130, 206, 0.1);
+  box-shadow: none;
+}
+
+.KSMC_Button--pequeno {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.KSMC_Button--mediano {
+  padding: 10px 20px;
+  font-size: 0.95rem;
+}
+
+.KSMC_Button--grande {
+  padding: 14px 28px;
+  font-size: 1.1rem;
+}

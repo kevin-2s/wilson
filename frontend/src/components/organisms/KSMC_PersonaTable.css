@@ -1,0 +1,121 @@
+.KSMC_PersonaTable__container {
+  overflow-x: auto;
+  background-color: var(--KSMC_color-blanco);
+  border-radius: var(--KSMC_radio-borde);
+  box-shadow: var(--KSMC_sombra);
+}
+
+.KSMC_PersonaTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.KSMC_PersonaTable th,
+.KSMC_PersonaTable td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--KSMC_color-borde);
+}
+
+.KSMC_PersonaTable th {
+  background-color: var(--KSMC_color-primario);
+  color: var(--KSMC_color-blanco);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.KSMC_PersonaTable tr:last-child td {
+  border-bottom: none;
+}
+
+.KSMC_PersonaTable tr:hover {
+  background-color: rgba(49, 130, 206, 0.05);
+}
+
+.KSMC_PersonaTable__vacio {
+  text-align: center;
+  padding: 40px;
+  color: var(--KSMC_color-texto-claro);
+  font-size: 1rem;
+  background-color: var(--KSMC_color-blanco);
+  border-radius: var(--KSMC_radio-borde);
+  box-shadow: var(--KSMC_sombra);
+}
+
+.KSMC_PersonaTable__rol {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--KSMC_color-blanco);
+}
+
+.KSMC_PersonaTable__rol--administrador {
+  background-color: #805ad5;
+}
+
+.KSMC_PersonaTable__rol--cliente {
+  background-color: #3182ce;
+}
+
+.KSMC_PersonaTable__rol--cobrador {
+  background-color: #38a169;
+}
+
+.KSMC_PersonaTable__estado {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.KSMC_PersonaTable__estado--activo {
+  background-color: rgba(56, 161, 105, 0.1);
+  color: #38a169;
+}
+
+.KSMC_PersonaTable__estado--inactivo {
+  background-color: rgba(229, 62, 62, 0.1);
+  color: #e53e3e;
+}
+
+.KSMC_PersonaTable__acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.KSMC_PersonaTable__btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.KSMC_PersonaTable__btn--editar {
+  background-color: rgba(49, 130, 206, 0.1);
+  color: var(--KSMC_color-acento);
+}
+
+.KSMC_PersonaTable__btn--editar:hover {
+  background-color: var(--KSMC_color-acento);
+  color: var(--KSMC_color-blanco);
+}
+
+.KSMC_PersonaTable__btn--eliminar {
+  background-color: rgba(229, 62, 62, 0.1);
+  color: var(--KSMC_color-peligro);
+}
+
+.KSMC_PersonaTable__btn--eliminar:hover {
+  background-color: var(--KSMC_color-peligro);
+  color: var(--KSMC_color-blanco);
+}

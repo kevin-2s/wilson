@@ -1,0 +1,177 @@
+.KSMC_PrestamosPage {
+  max-width: 1400px;
+}
+
+.KSMC_PrestamosPage__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.KSMC_PrestamosPage__titulo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--KSMC_color-primario);
+}
+
+.KSMC_PrestamosPage__mensaje {
+  padding: 12px 16px;
+  border-radius: var(--KSMC_radio-borde);
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+.KSMC_PrestamosPage__mensaje--exito {
+  background-color: rgba(56, 161, 105, 0.1);
+  color: #276749;
+  border: 1px solid rgba(56, 161, 105, 0.3);
+}
+
+.KSMC_PrestamosPage__mensaje--error {
+  background-color: rgba(229, 62, 62, 0.1);
+  color: #9b2c2c;
+  border: 1px solid rgba(229, 62, 62, 0.3);
+}
+
+.KSMC_PrestamosPage__form-container {
+  background: var(--KSMC_color-blanco);
+  border-radius: var(--KSMC_radio-borde);
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--KSMC_sombra);
+}
+
+.KSMC_PrestamosForm__fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.KSMC_PrestamosForm__grupo {
+  display: flex;
+  flex-direction: column;
+}
+
+.KSMC_PrestamosForm__resumen {
+  display: flex;
+  gap: 32px;
+  padding: 16px;
+  background: #f0f7ff;
+  border-radius: var(--KSMC_radio-borde);
+  margin-bottom: 16px;
+}
+
+.KSMC_PrestamosForm__acciones {
+  display: flex;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--KSMC_color-borde);
+}
+
+.KSMC_PrestamosPage__busqueda {
+  margin-bottom: 24px;
+}
+
+.KSMC_PrestamosTable__container {
+  overflow-x: auto;
+  background-color: var(--KSMC_color-blanco);
+  border-radius: var(--KSMC_radio-borde);
+  box-shadow: var(--KSMC_sombra);
+}
+
+.KSMC_PrestamosTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.KSMC_PrestamosTable th,
+.KSMC_PrestamosTable td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--KSMC_color-borde);
+}
+
+.KSMC_PrestamosTable th {
+  background-color: var(--KSMC_color-primario);
+  color: var(--KSMC_color-blanco);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.KSMC_PrestamosTable tr:hover {
+  background-color: rgba(49, 130, 206, 0.05);
+}
+
+.KSMC_PrestamosTable__estado {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.KSMC_PrestamosTable__estado--activo {
+  background-color: rgba(56, 161, 105, 0.1);
+  color: #38a169;
+}
+
+.KSMC_PrestamosTable__estado--finalizado {
+  background-color: rgba(128, 90, 213, 0.1);
+  color: #805ad5;
+}
+
+.KSMC_PrestamosTable__estado--en-mora {
+  background-color: rgba(229, 62, 62, 0.1);
+  color: #e53e3e;
+}
+
+.KSMC_PrestamosTable__acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.KSMC_PrestamosTable__btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.KSMC_PrestamosTable__btn--finalizar {
+  background-color: rgba(56, 161, 105, 0.1);
+  color: #38a169;
+}
+
+.KSMC_PrestamosTable__btn--finalizar:hover {
+  background-color: #38a169;
+  color: #fff;
+}
+
+.KSMC_PrestamosTable__btn--mora {
+  background-color: rgba(229, 62, 62, 0.1);
+  color: #e53e3e;
+}
+
+.KSMC_PrestamosTable__btn--mora:hover {
+  background-color: #e53e3e;
+  color: #fff;
+}
+
+.KSMC_PrestamosPage__cargando {
+  text-align: center;
+  padding: 40px;
+  color: var(--KSMC_color-texto-claro);
+}
+
+@media (max-width: 768px) {
+  .KSMC_PrestamosForm__fila {
+    grid-template-columns: 1fr;
+  }
+}

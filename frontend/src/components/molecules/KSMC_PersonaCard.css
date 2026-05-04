@@ -1,0 +1,83 @@
+.KSMC_PersonaCard {
+  background-color: var(--KSMC_color-blanco);
+  border-radius: var(--KSMC_radio-borde);
+  padding: 20px;
+  box-shadow: var(--KSMC_sombra);
+  transition: box-shadow 0.2s ease;
+}
+
+.KSMC_PersonaCard:hover {
+  box-shadow: var(--KSMC_sombra-hover);
+}
+
+.KSMC_PersonaCard__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.KSMC_PersonaCard__nombre {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--KSMC_color-primario);
+}
+
+.KSMC_PersonaCard__rol {
+  color: var(--KSMC_color-blanco);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.KSMC_PersonaCard__info {
+  margin-bottom: 16px;
+}
+
+.KSMC_PersonaCard__info p {
+  font-size: 0.9rem;
+  color: var(--KSMC_color-texto);
+  padding: 2px 0;
+}
+
+.KSMC_PersonaCard__info strong {
+  color: var(--KSMC_color-texto-claro);
+  margin-right: 4px;
+}
+
+.KSMC_PersonaCard__acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.KSMC_PersonaCard__btn {
+  flex: 1;
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--KSMC_radio-borde);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.KSMC_PersonaCard__btn--editar {
+  background-color: rgba(49, 130, 206, 0.1);
+  color: var(--KSMC_color-acento);
+}
+
+.KSMC_PersonaCard__btn--editar:hover {
+  background-color: var(--KSMC_color-acento);
+  color: var(--KSMC_color-blanco);
+}
+
+.KSMC_PersonaCard__btn--eliminar {
+  background-color: rgba(229, 62, 62, 0.1);
+  color: var(--KSMC_color-peligro);
+}
+
+.KSMC_PersonaCard__btn--eliminar:hover {
+  background-color: var(--KSMC_color-peligro);
+  color: var(--KSMC_color-blanco);
+}

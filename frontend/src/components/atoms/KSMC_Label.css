@@ -1,0 +1,12 @@
+.KSMC_Label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--KSMC_color-texto);
+}
+
+.KSMC_Label__requerido {
+  color: var(--KSMC_color-peligro);
+  margin-left: 4px;
+}

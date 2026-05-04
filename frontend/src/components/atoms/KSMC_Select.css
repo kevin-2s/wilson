@@ -1,0 +1,43 @@
+.KSMC_Select__wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.KSMC_Select {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  border: 2px solid var(--KSMC_color-borde);
+  border-radius: var(--KSMC_radio-borde);
+  background-color: var(--KSMC_color-blanco);
+  color: var(--KSMC_color-texto);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23718096' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+.KSMC_Select:focus {
+  outline: none;
+  border-color: var(--KSMC_color-acento);
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.2);
+}
+
+.KSMC_Select:disabled {
+  background-color: #edf2f7;
+  cursor: not-allowed;
+}
+
+.KSMC_Select--error {
+  border-color: var(--KSMC_color-peligro);
+}
+
+.KSMC_Select__error {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--KSMC_color-peligro);
+}

@@ -1,0 +1,9 @@
+.KSMC_PersonaModal__contenido {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .KSMC_Modal__contenido {
+    max-width: 100%;
+  }
+}

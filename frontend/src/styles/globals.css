@@ -1,0 +1,33 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --KSMC_color-primario: #1a365d;
+  --KSMC_color-secundario: #2c5282;
+  --KSMC_color-acento: #3182ce;
+  --KSMC_color-exito: #38a169;
+  --KSMC_color-peligro: #e53e3e;
+  --KSMC_color-advertencia: #d69e2e;
+  --KSMC_color-fondo: #f7fafc;
+  --KSMC_color-borde: #e2e8f0;
+  --KSMC_color-texto: #2d3748;
+  --KSMC_color-texto-claro: #718096;
+  --KSMC_color-blanco: #ffffff;
+  --KSMC_radio-borde: 8px;
+  --KSMC_sombra: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --KSMC_sombra-hover: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background-color: var(--KSMC_color-fondo);
+  color: var(--KSMC_color-texto);
+  line-height: 1.6;
+}
+
+#root {
+  min-height: 100vh;
+}

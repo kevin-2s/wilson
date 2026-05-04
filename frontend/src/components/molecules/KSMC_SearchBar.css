@@ -1,0 +1,19 @@
+.KSMC_SearchBar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.KSMC_SearchBar__input {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .KSMC_SearchBar {
+    flex-direction: column;
+  }
+
+  .KSMC_SearchBar__input {
+    width: 100%;
+  }
+}
