@@ -169,7 +169,3 @@ PORT=3001
 | GET | /api/KSMC-reportes/total-prestado | Total prestado |
 | GET | /api/KSMC-reportes/total-recaudado | Total recaudado |
 | GET | /api/KSMC-reportes/cartera-pendiente | Cartera pendiente |
-
-## Convencion de Nombres
-
-Todas las variables, funciones, rutas, controladores y modelos usan el prefijo **KSMC**.
