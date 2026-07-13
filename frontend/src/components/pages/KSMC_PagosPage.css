@@ -218,3 +218,87 @@
   }
 }
 
+/* Modal de Detalle de Cuotas */
+.KSMC_Modal__overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  animation: KSMC_fadeIn 0.2s ease-out;
+}
+
+.KSMC_Modal__contenido {
+  background-color: var(--KSMC_color-blanco);
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  padding: 28px;
+  animation: KSMC_slideDown 0.25s ease-out;
+  border: 1px solid var(--KSMC_color-borde);
+  display: flex;
+  flex-direction: column;
+}
+
+.KSMC_Modal__encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--KSMC_color-borde);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+
+.KSMC_Modal__cerrar {
+  background: transparent;
+  border: none;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--KSMC_color-texto-claro);
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+  padding: 0 4px;
+}
+
+.KSMC_Modal__cerrar:hover {
+  color: var(--KSMC_color-peligro);
+  transform: scale(1.1);
+}
+
+.KSMC_PagosTable__estado--pagada {
+  background-color: rgba(56, 161, 105, 0.1);
+  color: #276749;
+}
+
+.KSMC_PagosTable__estado--pendiente {
+  background-color: rgba(214, 158, 46, 0.1);
+  color: #744210;
+}
+
+.KSMC_PagosTable__estado--vencida {
+  background-color: rgba(229, 62, 62, 0.1);
+  color: #9b2c2c;
+}
+
+/* Animations */
+@keyframes KSMC_fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes KSMC_slideDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+

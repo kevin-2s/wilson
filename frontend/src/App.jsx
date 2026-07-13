@@ -8,9 +8,12 @@ import './components/pages/KSMC_PagosPage.css';
 import './components/pages/KSMC_MovimientosPage.css';
 import './components/pages/KSMC_GastosPage.css';
 import './components/pages/KSMC_ReportesPage.css';
+import './components/pages/KSMC_DashboardPage.css';
+import './components/atoms/KSMC_Button.css';
 
 const KSMC_API = '/api';
 const KSMC_MODULOS = [
+  { key: 'dashboard', label: 'Dashboard' },
   { key: 'personas', label: 'Personas' },
   { key: 'prestamos', label: 'Prestamos' },
   { key: 'cuotas', label: 'Cuotas' },
@@ -75,12 +78,25 @@ function Sidebar({ KSMC_modulo, KSMC_alCambiar }) {
   );
 }
 
-function PersonasPage() {
+function PersonasPage({ KSMC_toast }) {
   const [KSMC_data, KSMC_setData] = useState([]);
   const [KSMC_loading, KSMC_setLoading] = useState(true);
   const [KSMC_form, KSMC_setForm] = useState({ identificacion: '', nombres: '', direccion: '', telefono: '', calificacion: '', rol: '', observacion: '' });
   const [KSMC_showForm, KSMC_setShowForm] = useState(false);
-  const [KSMC_msg, KSMC_setMsg] = useState(null);
+  const KSMC_setMsg = (msg) => {
+    if (!msg) return;
+    let titulo = 'Notificación';
+    if (msg.tipo === 'exito') {
+      if (msg.texto.toLowerCase().includes('crea')) titulo = 'Cliente Registrado';
+      else if (msg.texto.toLowerCase().includes('actua')) titulo = 'Cliente Actualizado';
+      else if (msg.texto.toLowerCase().includes('elimina')) titulo = 'Cliente Eliminado';
+      else titulo = 'Operación Exitosa';
+    } else {
+      titulo = 'Error en Personas';
+    }
+    KSMC_toast(msg.tipo, titulo, msg.texto, 'personas');
+  };
+  const KSMC_msg = null;
   const [KSMC_search, KSMC_setSearch] = useState('');
   const [KSMC_editId, KSMC_setEditId] = useState(null);
 
@@ -153,7 +169,16 @@ function PersonasPage() {
     p.identificacion.includes(KSMC_search)
   );
 
-  const KSMC_change = (e) => KSMC_setForm({ ...KSMC_form, [e.target.name]: e.target.value });
+  const KSMC_change = (e) => {
+    const { name, value } = e.target;
+    let finalValue = value;
+    if (name === 'identificacion' || name === 'telefono') {
+      finalValue = value.replace(/\D/g, ''); // numbers only
+    } else if (name === 'nombres') {
+      finalValue = value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/g, ''); // letters and spaces only
+    }
+    KSMC_setForm({ ...KSMC_form, [name]: finalValue });
+  };
 
   if (KSMC_loading) return <div style={{ padding: '40px', textAlign: 'center' }}>Cargando personas...</div>;
 
@@ -195,7 +220,12 @@ function PersonasPage() {
             <div className="KSMC_PrestamosForm__fila">
               <div className="KSMC_PrestamosForm__grupo">
                 <label className="KSMC_Label">Calificacion</label>
-                <input name="calificacion" value={KSMC_form.calificacion} onChange={KSMC_change} className="KSMC_Input" placeholder="Calificacion" />
+                <select name="calificacion" value={KSMC_form.calificacion} onChange={KSMC_change} className="KSMC_Select">
+                  <option value="">Sin Calificar</option>
+                  {Array.from({ length: 10 }, (_, i) => i + 1).map(num => (
+                    <option key={num} value={num.toString()}>{num}</option>
+                  ))}
+                </select>
               </div>
               <div className="KSMC_PrestamosForm__grupo">
                 <label className="KSMC_Label">Rol <span className="KSMC_Label__requerido">*</span></label>
@@ -226,7 +256,7 @@ function PersonasPage() {
       <div className="KSMC_PrestamosTable__container">
         <table className="KSMC_PrestamosTable">
           <thead>
-            <tr><th>ID</th><th>Identificacion</th><th>Nombres</th><th>Telefono</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr>
+            <tr><th>ID</th><th>Identificacion</th><th>Nombres</th><th>Telefono</th><th>Rol</th><th>Calificación</th><th>Estado</th><th>Acciones</th></tr>
           </thead>
           <tbody>
             {KSMC_filtered.map((p) => (
@@ -236,6 +266,7 @@ function PersonasPage() {
                 <td>{p.nombres}</td>
                 <td>{p.telefono}</td>
                 <td><span className={`KSMC_PrestamosTable__rol KSMC_PrestamosTable__rol--${p.rol.toLowerCase()}`}>{p.rol}</span></td>
+                <td>{p.calificacion || '-'}</td>
                 <td>{p.estado}</td>
                 <td>
                   <button className="KSMC_Button KSMC_Button--advertencia KSMC_Button--pequeno" onClick={() => KSMC_edit(p)} style={{ marginRight: '4px' }}>Editar</button>
@@ -250,12 +281,24 @@ function PersonasPage() {
   );
 }
 
-function PrestamosPage() {
+function PrestamosPage({ KSMC_toast }) {
   const [KSMC_data, KSMC_setData] = useState([]);
   const [KSMC_loading, KSMC_setLoading] = useState(true);
   const [KSMC_form, KSMC_setForm] = useState({ persona: '', fiador: '', valor_prestado: '', interes: '', tiempo: '', tipo: 'mensual', fecha_prestamo: new Date().toISOString().split('T')[0] });
   const [KSMC_showForm, KSMC_setShowForm] = useState(false);
-  const [KSMC_msg, KSMC_setMsg] = useState(null);
+  const KSMC_setMsg = (msg) => {
+    if (!msg) return;
+    let titulo = 'Notificación';
+    if (msg.tipo === 'exito') {
+      if (msg.texto.toLowerCase().includes('crea')) titulo = 'Préstamo Otorgado';
+      else if (msg.texto.toLowerCase().includes('actua') || msg.texto.toLowerCase().includes('estado')) titulo = 'Crédito Modificado';
+      else titulo = 'Operación Exitosa';
+    } else {
+      titulo = 'Error en Préstamos';
+    }
+    KSMC_toast(msg.tipo, titulo, msg.texto, 'prestamos');
+  };
+  const KSMC_msg = null;
   const [KSMC_personas, KSMC_setPersonas] = useState([]);
   const [KSMC_busqueda, KSMC_setBusqueda] = useState('');
 
@@ -423,10 +466,20 @@ function PrestamosPage() {
   );
 }
 
-function CuotasPage() {
+function CuotasPage({ KSMC_toast }) {
   const [KSMC_data, KSMC_setData] = useState([]);
   const [KSMC_loading, KSMC_setLoading] = useState(true);
-  const [KSMC_msg, KSMC_setMsg] = useState(null);
+  const KSMC_setMsg = (msg) => {
+    if (!msg) return;
+    let titulo = 'Notificación';
+    if (msg.tipo === 'exito') {
+      titulo = 'Abono Recibido';
+    } else {
+      titulo = 'Error de Cuota';
+    }
+    KSMC_toast(msg.tipo, titulo, msg.texto, 'cuotas');
+  };
+  const KSMC_msg = null;
   const [KSMC_busqueda, KSMC_setBusqueda] = useState('');
 
   useEffect(() => {
@@ -490,28 +543,54 @@ function CuotasPage() {
   );
 }
 
-function PagosPage() {
+function PagosPage({ KSMC_toast }) {
   const [KSMC_data, KSMC_setData] = useState([]);
   const [KSMC_loading, KSMC_setLoading] = useState(true);
-  const [KSMC_msg, KSMC_setMsg] = useState(null);
+  const KSMC_setMsg = (msg) => {
+    if (!msg) return;
+    let titulo = 'Notificación';
+    if (msg.tipo === 'exito') {
+      titulo = 'Pago Recibido';
+    } else {
+      titulo = 'Error de Pago';
+    }
+    KSMC_toast(msg.tipo, titulo, msg.texto, 'pagos');
+  };
+  const KSMC_msg = null;
   const [KSMC_recibo, KSMC_setRecibo] = useState(null);
   const [KSMC_busqueda, KSMC_setBusqueda] = useState('');
+  const [KSMC_prestamoSeleccionado, KSMC_setPrestamoSeleccionado] = useState(null);
 
   useEffect(() => {
     KSMC_get('/KSMC-cuotas').then(d => KSMC_setData(d)).catch(() => {}).finally(() => KSMC_setLoading(false));
   }, []);
 
-  const KSMC_pagar = async (id) => {
-    const cuota = KSMC_data.find(c => c.id_cuota === id);
-    if (cuota.estado === 'pagada') { KSMC_setMsg({ tipo: 'error', texto: 'Ya pagada' }); setTimeout(() => KSMC_setMsg(null), 3000); return; }
-    if (!window.confirm(`Pagar cuota #${cuota.nro_cuota} $${cuota.valor}?`)) return;
+  const KSMC_cambiarEstado = async (id, nuevoEstado) => {
     try {
-      const resultado = await KSMC_post(`/KSMC-cuotas/${id}/pagar`);
-      KSMC_setMsg({ tipo: 'exito', texto: 'Pago registrado' });
-      KSMC_setData(await KSMC_get('/KSMC-cuotas'));
-      const reciboData = await KSMC_get(`/KSMC-cuotas/${id}/recibo`);
-      KSMC_setRecibo(reciboData);
-    } catch (e) { KSMC_setMsg({ tipo: 'error', texto: e.message }); }
+      if (nuevoEstado === 'pagada') {
+        await KSMC_post(`/KSMC-cuotas/${id}/pagar`);
+      } else {
+        await KSMC_put(`/KSMC-cuotas/${id}`, { KSMC_estado: nuevoEstado });
+      }
+      KSMC_setMsg({ tipo: 'exito', texto: 'Estado de cuota actualizado' });
+      
+      const fresca = await KSMC_get('/KSMC-cuotas');
+      KSMC_setData(fresca);
+      
+      // Update modal info if selected
+      if (KSMC_prestamoSeleccionado) {
+        const targetPrestamoId = KSMC_prestamoSeleccionado.prestamoId;
+        const updatedLoanCuotas = fresca.filter(c => c.prestamo === targetPrestamoId || c.id_prestamo === targetPrestamoId);
+        const pagadasCount = updatedLoanCuotas.filter(c => c.estado === 'pagada').length;
+        KSMC_setPrestamoSeleccionado({
+          ...KSMC_prestamoSeleccionado,
+          pagadasCount,
+          cuotas: updatedLoanCuotas
+        });
+      }
+    } catch (e) {
+      KSMC_setMsg({ tipo: 'error', texto: e.message });
+    }
     setTimeout(() => KSMC_setMsg(null), 3000);
   };
 
@@ -527,78 +606,169 @@ function PagosPage() {
   const pendientes = KSMC_data.filter(c => c.estado !== 'pagada');
   const recaudado = KSMC_data.filter(c => c.estado === 'pagada').reduce((s, c) => s + parseFloat(c.valor), 0);
 
-  const KSMC_pendientesFiltrados = pendientes.filter(c =>
-    c.nombre_persona.toLowerCase().includes(KSMC_busqueda.toLowerCase())
-  );
-  const KSMC_pagadosFiltrados = KSMC_data.filter(c => c.estado === 'pagada').filter(c =>
-    c.nombre_persona.toLowerCase().includes(KSMC_busqueda.toLowerCase())
+  const groupedLoansMap = {};
+  KSMC_data.forEach(c => {
+    const pId = c.prestamo || c.id_prestamo;
+    if (!groupedLoansMap[pId]) {
+      groupedLoansMap[pId] = {
+        prestamoId: pId,
+        nombrePersona: c.nombre_persona,
+        totalCuotas: 0,
+        pagadasCount: 0,
+        cuotas: []
+      };
+    }
+    groupedLoansMap[pId].totalCuotas += 1;
+    if (c.estado === 'pagada') {
+      groupedLoansMap[pId].pagadasCount += 1;
+    }
+    groupedLoansMap[pId].cuotas.push(c);
+  });
+
+  const groupedLoans = Object.values(groupedLoansMap).filter(l => 
+    l.nombrePersona.toLowerCase().includes(KSMC_busqueda.toLowerCase())
   );
 
   if (KSMC_loading) return <div style={{ padding: '40px', textAlign: 'center' }}>Cargando...</div>;
 
   return (
     <div className="KSMC_PagosPage">
-      <h1 className="KSMC_PagosPage__titulo">Registro de Pagos</h1>
+      <h1 className="KSMC_PagosPage__titulo">Registro y Control de Pagos</h1>
       {KSMC_msg && <div className={`KSMC_PagosPage__mensaje KSMC_PagosPage__mensaje--${KSMC_msg.tipo}`}>{KSMC_msg.texto}</div>}
+      
       <div style={{ marginBottom: '20px', maxWidth: '350px' }}>
         <input className="KSMC_Input" placeholder="Buscar por nombre de persona..." value={KSMC_busqueda} onChange={(e) => KSMC_setBusqueda(e.target.value)} />
       </div>
+
       <div className="KSMC_PagosPage__resumen">
         <div className="KSMC_PagosPage__card"><span className="KSMC_PagosPage__card-numero">${recaudado.toFixed(2)}</span><span className="KSMC_PagosPage__card-label">Total Recaudado</span></div>
-        <div className="KSMC_PagosPage__card"><span className="KSMC_PagosPage__card-numero">{pendientes.length}</span><span className="KSMC_PagosPage__card-label">Pendientes</span></div>
+        <div className="KSMC_PagosPage__card"><span className="KSMC_PagosPage__card-numero">{pendientes.length}</span><span className="KSMC_PagosPage__card-label">Cuotas Pendientes</span></div>
       </div>
+
       <div className="KSMC_PagosTable__container">
         <table className="KSMC_PagosTable">
-          <thead><tr><th>Prestamo</th><th>Cuota</th><th>Persona</th><th>Fecha</th><th>Valor</th><th>Estado</th><th>Accion</th></tr></thead>
+          <thead>
+            <tr>
+              <th>ID Préstamo</th>
+              <th>Persona / Cliente</th>
+              <th>Cuotas Pagadas / Total</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
           <tbody>
-            {KSMC_pendientesFiltrados.map(c => (
-              <tr key={c.id_cuota}>
-                <td>{c.id_prestamo}</td><td>{c.nro_cuota}</td><td>{c.nombre_persona}</td>
-                <td>{new Date(c.fecha_pago).toLocaleDateString()}</td><td>${parseFloat(c.valor).toFixed(2)}</td>
-                <td><span className={`KSMC_PagosTable__estado KSMC_PagosTable__estado--${c.estado}`}>{c.estado}</span></td>
-                <td><button className="KSMC_Button KSMC_Button--exito KSMC_Button--pequeno" onClick={() => KSMC_pagar(c.id_cuota)}>Pagar</button></td>
+            {groupedLoans.map(l => (
+              <tr key={l.prestamoId}>
+                <td>{l.prestamoId}</td>
+                <td>{l.nombrePersona}</td>
+                <td>
+                  <strong>{l.pagadasCount}</strong> de {l.totalCuotas} pagadas
+                </td>
+                <td>
+                  <button 
+                    className="KSMC_Button KSMC_Button--primario KSMC_Button--pequeno" 
+                    onClick={() => KSMC_setPrestamoSeleccionado(l)}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                  >
+                    👁️ Ver Cuotas
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <div className="KSMC_PagosPage__historial">
-        <h2 className="KSMC_PagosPage__subtitulo">Historial de Pagos</h2>
-        <div className="KSMC_PagosTable__container">
-          <table className="KSMC_PagosTable">
-            <thead><tr><th>Prestamo</th><th>Cuota</th><th>Persona</th><th>Fecha Pago</th><th>Valor</th><th>Accion</th></tr></thead>
-            <tbody>
-              {KSMC_pagadosFiltrados.map(c => (
-                <tr key={c.id_cuota}>
-                  <td>{c.id_prestamo}</td><td>{c.nro_cuota}</td><td>{c.nombre_persona}</td>
-                  <td>{c.fecha_recaudo ? new Date(c.fecha_recaudo).toLocaleDateString() : '-'}</td><td>${parseFloat(c.valor).toFixed(2)}</td>
-                  <td><button className="KSMC_Button KSMC_Button--secundario KSMC_Button--pequeno" onClick={() => KSMC_verRecibo(c.id_cuota)}>Ver Recibo</button></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+
+      {/* Modal Detalle de Cuotas */}
+      {KSMC_prestamoSeleccionado && (
+        <div className="KSMC_Modal__overlay" onClick={() => KSMC_setPrestamoSeleccionado(null)}>
+          <div className="KSMC_Modal__contenido" onClick={e => e.stopPropagation()} style={{ maxWidth: '650px', width: '95%', padding: '24px' }}>
+            <div className="KSMC_Modal__encabezado" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--KSMC_color-borde)', paddingBottom: '12px', marginBottom: '16px' }}>
+              <h2 className="KSMC_PagosPage__subtitulo" style={{ margin: 0 }}>Cuotas del Préstamo #{KSMC_prestamoSeleccionado.prestamoId}</h2>
+              <button className="KSMC_Modal__cerrar" onClick={() => KSMC_setPrestamoSeleccionado(null)} style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: 'var(--KSMC_color-texto-claro)' }}>×</button>
+            </div>
+            
+            <div style={{ marginBottom: '16px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              <p><strong>Cliente:</strong> {KSMC_prestamoSeleccionado.nombrePersona}</p>
+              <p><strong>Estado Actual:</strong> {KSMC_prestamoSeleccionado.pagadasCount} de {KSMC_prestamoSeleccionado.totalCuotas} cuotas pagadas</p>
+            </div>
+
+            <div className="KSMC_PagosTable__container" style={{ maxHeight: '350px', overflowY: 'auto' }}>
+              <table className="KSMC_PagosTable">
+                <thead>
+                  <tr>
+                    <th>Nro Cuota</th>
+                    <th>Vencimiento</th>
+                    <th>Valor</th>
+                    <th>Estado</th>
+                    <th>Acción / Recibo</th>
+                    <th>Cambiar Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {KSMC_prestamoSeleccionado.cuotas.sort((a,b) => a.nro_cuota - b.nro_cuota).map(cuota => (
+                    <tr key={cuota.id_cuota}>
+                      <td>Cuota #{cuota.nro_cuota}</td>
+                      <td>{new Date(cuota.fecha_pago).toLocaleDateString()}</td>
+                      <td>${parseFloat(cuota.valor).toFixed(2)}</td>
+                      <td>
+                        <span className={`KSMC_PagosTable__estado KSMC_PagosTable__estado--${cuota.estado}`}>
+                          {cuota.estado}
+                        </span>
+                      </td>
+                      <td>
+                        {cuota.estado === 'pagada' ? (
+                          <button 
+                            className="KSMC_Button KSMC_Button--secundario KSMC_Button--pequeno"
+                            onClick={() => KSMC_verRecibo(cuota.id_cuota)}
+                          >
+                            Recibo
+                          </button>
+                        ) : '-'}
+                      </td>
+                      <td>
+                        <select
+                          value={cuota.estado}
+                          onChange={(e) => KSMC_cambiarEstado(cuota.id_cuota, e.target.value)}
+                          className="KSMC_Select"
+                          style={{ padding: '4px 8px', fontSize: '0.85rem', width: 'auto' }}
+                        >
+                          <option value="pendiente">Pendiente</option>
+                          <option value="vencida">Vencida</option>
+                          <option value="pagada">Pagada</option>
+                        </select>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* Recibo modal */}
       {KSMC_recibo && (
-        <div className="KSMC_Recibo" id="KSMC_Recibo">
-          <div className="KSMC_Recibo__contenido">
-            <div className="KSMC_Recibo__encabezado">
-              <h2>KSMC - Gestion de Creditos</h2>
-              <h3>Recibo de Pago</h3>
-            </div>
-            <div className="KSMC_Recibo__datos">
-              <p><strong>Cliente:</strong> {KSMC_recibo.KSMC_cuota.nombre_persona}</p>
-              <p><strong>Identificacion:</strong> {KSMC_recibo.KSMC_cuota.identificacion_persona}</p>
-              {KSMC_recibo.KSMC_prestamo && <p><strong>Prestamo Nro:</strong> {KSMC_recibo.KSMC_prestamo.id_prestamo}</p>}
-              <p><strong>Cuota Nro:</strong> {KSMC_recibo.KSMC_cuota.nro_cuota}</p>
-              <p><strong>Fecha de Pago:</strong> {KSMC_recibo.KSMC_cuota.fecha_recaudo ? new Date(KSMC_recibo.KSMC_cuota.fecha_recaudo).toLocaleDateString() : '-'}</p>
-              <p><strong>Valor Pagado:</strong> ${parseFloat(KSMC_recibo.KSMC_cuota.valor).toFixed(2)}</p>
-              <p><strong>Tipo de Cuota:</strong> {KSMC_recibo.KSMC_cuota.tipo}</p>
-            </div>
-            <div className="KSMC_Recibo__pie">
-              <p>Fecha de emision: {new Date(KSMC_recibo.KSMC_fechaEmision).toLocaleString()}</p>
-              <button className="KSMC_Button KSMC_Button--primario KSMC_Button--mediano" onClick={KSMC_imprimirRecibo}>Imprimir Recibo</button>
-              <button className="KSMC_Button KSMC_Button--texto" onClick={() => KSMC_setRecibo(null)}>Cerrar</button>
+        <div className="KSMC_Modal__overlay" onClick={() => KSMC_setRecibo(null)}>
+          <div className="KSMC_Recibo" id="KSMC_Recibo" onClick={e => e.stopPropagation()}>
+            <div className="KSMC_Recibo__contenido">
+              <div className="KSMC_Recibo__encabezado">
+                <h2>KSMC - Gestion de Creditos</h2>
+                <h3>Recibo de Pago</h3>
+              </div>
+              <div className="KSMC_Recibo__datos">
+                <p><strong>Cliente:</strong> {KSMC_recibo.KSMC_cuota.nombre_persona}</p>
+                <p><strong>Identificacion:</strong> {KSMC_recibo.KSMC_cuota.identificacion_persona}</p>
+                {KSMC_recibo.KSMC_prestamo && <p><strong>Prestamo Nro:</strong> {KSMC_recibo.KSMC_prestamo.id_prestamo}</p>}
+                <p><strong>Cuota Nro:</strong> {KSMC_recibo.KSMC_cuota.nro_cuota}</p>
+                <p><strong>Fecha de Pago:</strong> {KSMC_recibo.KSMC_cuota.fecha_recaudo ? new Date(KSMC_recibo.KSMC_cuota.fecha_recaudo).toLocaleDateString() : '-'}</p>
+                <p><strong>Valor Pagado:</strong> ${parseFloat(KSMC_recibo.KSMC_cuota.valor).toFixed(2)}</p>
+                <p><strong>Tipo de Cuota:</strong> {KSMC_recibo.KSMC_cuota.tipo}</p>
+              </div>
+              <div className="KSMC_Recibo__pie">
+                <p>Fecha de emision: {new Date(KSMC_recibo.KSMC_fechaEmision).toLocaleString()}</p>
+                <button className="KSMC_Button KSMC_Button--primario KSMC_Button--mediano" onClick={KSMC_imprimirRecibo}>Imprimir Recibo</button>
+                <button className="KSMC_Button KSMC_Button--texto" onClick={() => KSMC_setRecibo(null)}>Cerrar</button>
+              </div>
             </div>
           </div>
         </div>
@@ -607,10 +777,20 @@ function PagosPage() {
   );
 }
 
-function MovimientosPage() {
+function MovimientosPage({ KSMC_toast }) {
   const [KSMC_data, KSMC_setData] = useState([]);
   const [KSMC_loading, KSMC_setLoading] = useState(true);
-  const [KSMC_msg, KSMC_setMsg] = useState(null);
+  const KSMC_setMsg = (msg) => {
+    if (!msg) return;
+    let titulo = 'Notificación';
+    if (msg.tipo === 'exito') {
+      titulo = 'Caja Actualizada';
+    } else {
+      titulo = 'Error de Caja';
+    }
+    KSMC_toast(msg.tipo, titulo, msg.texto, 'movimientos');
+  };
+  const KSMC_msg = null;
   const [KSMC_form, KSMC_setForm] = useState({ fecha: new Date().toISOString().split('T')[0], valor: '', caja: '', tipo: 'ingreso' });
   const [KSMC_showForm, KSMC_setShowForm] = useState(false);
 
@@ -689,10 +869,21 @@ function MovimientosPage() {
   );
 }
 
-function GastosPage() {
+function GastosPage({ KSMC_toast }) {
   const [KSMC_data, KSMC_setData] = useState([]);
   const [KSMC_loading, KSMC_setLoading] = useState(true);
-  const [KSMC_msg, KSMC_setMsg] = useState(null);
+  const KSMC_setMsg = (msg) => {
+    if (!msg) return;
+    let titulo = 'Notificación';
+    if (msg.tipo === 'exito') {
+      if (msg.texto.toLowerCase().includes('elimina')) titulo = 'Gasto Anulado';
+      else titulo = 'Gasto Registrado';
+    } else {
+      titulo = 'Error en Gastos';
+    }
+    KSMC_toast(msg.tipo, titulo, msg.texto, 'gastos');
+  };
+  const KSMC_msg = null;
   const [KSMC_form, KSMC_setForm] = useState({ fecha: new Date().toISOString().split('T')[0], detalle: '', valor: '', tipo: 'operativo' });
   const [KSMC_showForm, KSMC_setShowForm] = useState(false);
 
@@ -784,15 +975,23 @@ function ReportesPage() {
   const [KSMC_loading, KSMC_setLoading] = useState(true);
   const [KSMC_fechas, KSMC_setFechas] = useState({ inicio: new Date(new Date().getFullYear(), 0, 1).toISOString().split('T')[0], fin: new Date().toISOString().split('T')[0] });
 
+  // PDF report state variables
+  const [KSMC_pdfTipo, KSMC_setPdfTipo] = useState('diario');
+  const [KSMC_pdfFecha, KSMC_setPdfFecha] = useState(new Date().toISOString().split('T')[0]);
+  const [KSMC_pdfUsuarioId, KSMC_setPdfUsuarioId] = useState('');
+  const [KSMC_usuarios, KSMC_setUsuarios] = useState([]);
+
   useEffect(() => {
     Promise.all([
       KSMC_get('/KSMC-reportes/resumen'),
       KSMC_get(`/KSMC-reportes/flujo-caja?KSMC_fechaInicio=${KSMC_fechas.inicio}&KSMC_fechaFin=${KSMC_fechas.fin}`),
-      KSMC_get('/KSMC-reportes/mora')
-    ]).then(([r, f, m]) => {
+      KSMC_get('/KSMC-reportes/mora'),
+      KSMC_get('/KSMC-personas')
+    ]).then(([r, f, m, p]) => {
       KSMC_setResumen(r);
       KSMC_setFlujo(f);
       KSMC_setMora(m);
+      KSMC_setUsuarios(p.filter(x => x.rol === 'Cliente'));
     }).catch(() => {}).finally(() => KSMC_setLoading(false));
   }, []);
 
@@ -807,18 +1006,131 @@ function ReportesPage() {
     }).catch(() => {}).finally(() => KSMC_setLoading(false));
   };
 
+  const KSMC_descargarPDF = (e) => {
+    e.preventDefault();
+    let url = `/api/KSMC-reportes/pdf?KSMC_tipo=${KSMC_pdfTipo}`;
+    if (KSMC_pdfTipo === 'usuario') {
+      if (!KSMC_pdfUsuarioId) {
+        alert('Por favor seleccione un cliente');
+        return;
+      }
+      url += `&KSMC_usuarioId=${KSMC_pdfUsuarioId}`;
+    } else {
+      if (!KSMC_pdfFecha) {
+        alert('Por favor seleccione una fecha');
+        return;
+      }
+      url += `&KSMC_fecha=${KSMC_pdfFecha}`;
+    }
+    window.open(url, '_blank');
+  };
+
   if (KSMC_loading) return <div style={{ padding: '40px', textAlign: 'center' }}>Cargando reportes...</div>;
 
   return (
     <div className="KSMC_ReportesPage">
       <h1 className="KSMC_ReportesPage__titulo">Reportes</h1>
-      <form className="KSMC_ReportesPage__filtro" onSubmit={(e) => { e.preventDefault(); KSMC_consultar(); }}>
-        <div className="KSMC_ReportesPage__filtro-filas">
-          <div className="KSMC_ReportesPage__grupo"><label className="KSMC_Label">Desde</label><input type="date" value={KSMC_fechas.inicio} onChange={e => KSMC_setFechas(p => ({ ...p, inicio: e.target.value }))} className="KSMC_Input" /></div>
-          <div className="KSMC_ReportesPage__grupo"><label className="KSMC_Label">Hasta</label><input type="date" value={KSMC_fechas.fin} onChange={e => KSMC_setFechas(p => ({ ...p, fin: e.target.value }))} className="KSMC_Input" /></div>
-          <button type="submit" className="KSMC_Button KSMC_Button--primario KSMC_Button--mediano">Consultar</button>
-        </div>
-      </form>
+      
+      <div className="KSMC_ReportesPage__seccion-filtros">
+        <form className="KSMC_ReportesPage__filtro" onSubmit={(e) => { e.preventDefault(); KSMC_consultar(); }}>
+          <h2 className="KSMC_ReportesPage__subtitulo">Consulta de Pantalla</h2>
+          <div className="KSMC_ReportesPage__filtro-filas">
+            <div className="KSMC_ReportesPage__grupo"><label className="KSMC_Label">Desde</label><input type="date" value={KSMC_fechas.inicio} onChange={e => KSMC_setFechas(p => ({ ...p, inicio: e.target.value }))} className="KSMC_Input" /></div>
+            <div className="KSMC_ReportesPage__grupo"><label className="KSMC_Label">Hasta</label><input type="date" value={KSMC_fechas.fin} onChange={e => KSMC_setFechas(p => ({ ...p, fin: e.target.value }))} className="KSMC_Input" /></div>
+            <button type="submit" className="KSMC_Button KSMC_Button--primario KSMC_Button--mediano">Consultar</button>
+          </div>
+        </form>
+
+        <form className="KSMC_ReportesPage__filtro KSMC_ReportesPage__filtro-pdf" onSubmit={KSMC_descargarPDF}>
+          <h2 className="KSMC_ReportesPage__subtitulo">Descarga de Reportes PDF</h2>
+          <div className="KSMC_ReportesPage__filtro-filas">
+            <div className="KSMC_ReportesPage__grupo">
+              <label className="KSMC_Label">Tipo Reporte</label>
+              <select 
+                value={KSMC_pdfTipo} 
+                onChange={(e) => {
+                  KSMC_setPdfTipo(e.target.value);
+                  if (e.target.value === 'mensual') {
+                    KSMC_setPdfFecha(new Date().toISOString().substring(0, 7));
+                  } else if (e.target.value === 'anual') {
+                    KSMC_setPdfFecha(new Date().getFullYear().toString());
+                  } else {
+                    KSMC_setPdfFecha(new Date().toISOString().split('T')[0]);
+                  }
+                }} 
+                className="KSMC_Select"
+              >
+                <option value="diario">Diario</option>
+                <option value="semanal">Semanal</option>
+                <option value="mensual">Mensual</option>
+                <option value="anual">Anual</option>
+                <option value="usuario">Por Cliente</option>
+              </select>
+            </div>
+
+            {KSMC_pdfTipo !== 'usuario' ? (
+              <div className="KSMC_ReportesPage__grupo">
+                <label className="KSMC_Label">
+                  {KSMC_pdfTipo === 'diario' && 'Día'}
+                  {KSMC_pdfTipo === 'semanal' && 'Día de Semana'}
+                  {KSMC_pdfTipo === 'mensual' && 'Mes'}
+                  {KSMC_pdfTipo === 'anual' && 'Año'}
+                </label>
+                {KSMC_pdfTipo === 'diario' || KSMC_pdfTipo === 'semanal' ? (
+                  <input 
+                    type="date" 
+                    value={KSMC_pdfFecha} 
+                    onChange={(e) => KSMC_setPdfFecha(e.target.value)} 
+                    className="KSMC_Input" 
+                    required 
+                  />
+                ) : KSMC_pdfTipo === 'mensual' ? (
+                  <input 
+                    type="month" 
+                    value={KSMC_pdfFecha} 
+                    onChange={(e) => KSMC_setPdfFecha(e.target.value)} 
+                    className="KSMC_Input" 
+                    required 
+                  />
+                ) : (
+                  <select 
+                    value={KSMC_pdfFecha} 
+                    onChange={(e) => KSMC_setPdfFecha(e.target.value)} 
+                    className="KSMC_Select" 
+                    required
+                  >
+                    {Array.from({ length: 5 }, (_, i) => new Date().getFullYear() - i).map(year => (
+                      <option key={year} value={year}>{year}</option>
+                    ))}
+                  </select>
+                )}
+              </div>
+            ) : (
+              <div className="KSMC_ReportesPage__grupo">
+                <label className="KSMC_Label">Cliente</label>
+                <select 
+                  value={KSMC_pdfUsuarioId} 
+                  onChange={(e) => KSMC_setPdfUsuarioId(e.target.value)} 
+                  className="KSMC_Select" 
+                  required
+                >
+                  <option value="">Seleccionar cliente</option>
+                  {KSMC_usuarios.map(u => (
+                    <option key={u.id_persona} value={u.id_persona}>
+                      {u.nombres}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            <button type="submit" className="KSMC_Button KSMC_Button--secundario KSMC_Button--mediano">
+              Descargar PDF
+            </button>
+          </div>
+        </form>
+      </div>
+
       {KSMC_resumen && (
         <div className="KSMC_ReportesPage__grid">
           <div className="KSMC_ReportesPage__card KSMC_ReportesPage__card--azul"><span className="KSMC_ReportesPage__card-numero">${KSMC_resumen.KSMC_totalPrestado.toFixed(2)}</span><span className="KSMC_ReportesPage__card-label">Total Prestado</span></div>
@@ -859,19 +1171,432 @@ function ReportesPage() {
   );
 }
 
+function DashboardPage() {
+  const [KSMC_data, KSMC_setData] = useState(null);
+  const [KSMC_loading, KSMC_setLoading] = useState(true);
+  const [KSMC_error, KSMC_setError] = useState(null);
+
+  useEffect(() => {
+    KSMC_get('/KSMC-reportes/dashboard')
+      .then(d => {
+        KSMC_setData(d);
+      })
+      .catch(e => {
+        KSMC_setError(e.message);
+      })
+      .finally(() => {
+        KSMC_setLoading(false);
+      });
+  }, []);
+
+  if (KSMC_loading) return <div style={{ padding: '40px', textAlign: 'center' }}>Cargando datos del Dashboard...</div>;
+  if (KSMC_error) return <div style={{ padding: '40px', color: 'red', textAlign: 'center' }}>Error: {KSMC_error}</div>;
+  if (!KSMC_data) return <div style={{ padding: '40px', textAlign: 'center' }}>No hay datos disponibles</div>;
+
+  const { KSMC_carteraEstado, KSMC_riesgoCalificacion, KSMC_mensuales, KSMC_kpis } = KSMC_data;
+
+  // calculations for Donut
+  const totalCapital = KSMC_carteraEstado.reduce((s, c) => s + c.total_capital, 0);
+  const r = 55;
+  const circ = 2 * Math.PI * r;
+  let accumulatedPercent = 0;
+  const colors = {
+    'activo': '#3182ce',
+    'en mora': '#e53e3e',
+    'finalizado': '#38a169'
+  };
+
+  const segments = KSMC_carteraEstado.map(c => {
+    const percent = totalCapital > 0 ? c.total_capital / totalCapital : 0;
+    const strokeLength = percent * circ;
+    const strokeOffset = circ - (accumulatedPercent * circ) + (circ * 0.25);
+    accumulatedPercent += percent;
+    return {
+      estado: c.estado,
+      percent: percent * 100,
+      total: c.total_capital,
+      strokeDasharray: `${strokeLength} ${circ}`,
+      strokeDashoffset: strokeOffset,
+      color: colors[c.estado] || '#718096'
+    };
+  });
+
+  const moraData = KSMC_carteraEstado.find(x => x.estado === 'en mora') || { total_capital: 0 };
+  const moraRate = totalCapital > 0 ? (moraData.total_capital / totalCapital) * 100 : 0;
+
+  // calculations for monthly bar chart
+  const last6Months = [];
+  for (let i = 5; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(1);
+    d.setMonth(d.getMonth() - i);
+    last6Months.push(d.toISOString().substring(0, 7));
+  }
+
+  const chartData = last6Months.map(m => {
+    const ingVal = (KSMC_mensuales.ingresos.find(x => x.mes === m) || { total: 0 }).total;
+    const egrVal = (KSMC_mensuales.egresos.find(x => x.mes === m) || { total: 0 }).total;
+    const gasVal = (KSMC_mensuales.gastos.find(x => x.mes === m) || { total: 0 }).total;
+    return {
+      mes: m,
+      ingresos: ingVal,
+      egresos: egrVal,
+      gastos: gasVal
+    };
+  });
+
+  const maxVal = Math.max(...chartData.flatMap(d => [d.ingresos, d.egresos, d.gastos]), 100);
+
+  // calculations for risk rating (1 to 10 scale)
+  const riskGroups = {
+    'Riesgo Bajo (8-10)': 0,
+    'Riesgo Medio (5-7)': 0,
+    'Riesgo Alto (1-4)': 0,
+    'Sin Calificar': 0
+  };
+
+  KSMC_riesgoCalificacion.forEach(r => {
+    const val = parseInt(r.calificacion);
+    if (!isNaN(val)) {
+      if (val >= 8) {
+        riskGroups['Riesgo Bajo (8-10)'] += r.total_pendiente;
+      } else if (val >= 5) {
+        riskGroups['Riesgo Medio (5-7)'] += r.total_pendiente;
+      } else {
+        riskGroups['Riesgo Alto (1-4)'] += r.total_pendiente;
+      }
+    } else {
+      riskGroups['Sin Calificar'] += r.total_pendiente;
+    }
+  });
+
+  const sortedRiesgo = [
+    { grupo: 'Riesgo Alto (1-4)', total_pendiente: riskGroups['Riesgo Alto (1-4)'], color: '#e53e3e' },
+    { grupo: 'Riesgo Medio (5-7)', total_pendiente: riskGroups['Riesgo Medio (5-7)'], color: '#d69e2e' },
+    { grupo: 'Riesgo Bajo (8-10)', total_pendiente: riskGroups['Riesgo Bajo (8-10)'], color: '#38a169' },
+    { grupo: 'Sin Calificar', total_pendiente: riskGroups['Sin Calificar'], color: '#718096' }
+  ];
+
+  const totalPending = sortedRiesgo.reduce((s, r) => s + r.total_pendiente, 0);
+  const highRiskDebt = riskGroups['Riesgo Alto (1-4)'] + riskGroups['Sin Calificar'];
+  const highRiskPercent = totalPending > 0 ? (highRiskDebt / totalPending) * 100 : 0;
+
+  const getMesLabel = (mesStr) => {
+    const [year, month] = mesStr.split('-');
+    const nombres = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    return `${nombres[parseInt(month) - 1]}`;
+  };
+
+  const lastMonth = chartData[5];
+  const lastMonthBalance = lastMonth.ingresos - lastMonth.egresos - lastMonth.gastos;
+
+  return (
+    <div className="KSMC_DashboardPage">
+      <h1 className="KSMC_DashboardPage__titulo">Dashboard de Control Financiero</h1>
+
+      {/* KPI Cards */}
+      <div className="KSMC_DashboardPage__kpis-grid">
+        <div className="KSMC_DashboardPage__kpi-card">
+          <div className="KSMC_DashboardPage__kpi-icon KSMC_DashboardPage__kpi-icon--riesgo">⚠️</div>
+          <div className="KSMC_DashboardPage__kpi-content">
+            <span className="KSMC_DashboardPage__kpi-label">Capital en Riesgo (Mora)</span>
+            <span className="KSMC_DashboardPage__kpi-valor">${KSMC_kpis.totalEnRiesgo.toFixed(2)}</span>
+          </div>
+        </div>
+        <div className="KSMC_DashboardPage__kpi-card">
+          <div className="KSMC_DashboardPage__kpi-icon KSMC_DashboardPage__kpi-icon--eficiencia">📈</div>
+          <div className="KSMC_DashboardPage__kpi-content">
+            <span className="KSMC_DashboardPage__kpi-label">Eficiencia de Recaudo</span>
+            <span className="KSMC_DashboardPage__kpi-valor">{KSMC_kpis.eficienciaRecaudo.toFixed(1)}%</span>
+          </div>
+        </div>
+        <div className="KSMC_DashboardPage__kpi-card">
+          <div className="KSMC_DashboardPage__kpi-icon KSMC_DashboardPage__kpi-icon--balance">💼</div>
+          <div className="KSMC_DashboardPage__kpi-content">
+            <span className="KSMC_DashboardPage__kpi-label">Balance Neto de Caja</span>
+            <span className="KSMC_DashboardPage__kpi-valor" style={{ color: KSMC_kpis.balanceDisponible >= 0 ? '#38a169' : '#e53e3e' }}>
+              ${KSMC_kpis.balanceDisponible.toFixed(2)}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div className="KSMC_DashboardPage__charts-grid">
+        {/* Chart 1: Donut Portfolio Health */}
+        <div className="KSMC_DashboardPage__chart-container">
+          <h2 className="KSMC_DashboardPage__subtitulo">Salud de la Cartera de Préstamos</h2>
+          <div className="KSMC_DonutChart__wrapper">
+            <div className="KSMC_DonutChart__svg-container">
+              <svg width="180" height="180" viewBox="0 0 180 180">
+                {segments.map((seg, idx) => (
+                  <circle
+                    key={idx}
+                    cx="90"
+                    cy="90"
+                    r={r}
+                    fill="transparent"
+                    stroke={seg.color}
+                    strokeWidth="18"
+                    strokeDasharray={seg.strokeDasharray}
+                    strokeDashoffset={seg.strokeDashoffset}
+                    style={{ transformOrigin: 'center', transition: 'stroke-dashoffset 0.6s ease' }}
+                  />
+                ))}
+              </svg>
+              <div className="KSMC_DonutChart__center-text">
+                <span className="KSMC_DonutChart__center-value">${totalCapital.toLocaleString('es-ES', { maximumFractionDigits: 0 })}</span>
+                <span className="KSMC_DonutChart__center-label">Capital Total</span>
+              </div>
+            </div>
+            
+            <div className="KSMC_DonutChart__legend">
+              {segments.map((seg, idx) => (
+                <div className="KSMC_DonutChart__legend-item" key={idx}>
+                  <div className="KSMC_DonutChart__color-indicator" style={{ backgroundColor: seg.color }} />
+                  <span>
+                    <strong>{seg.estado.toUpperCase()}:</strong> ${seg.total.toFixed(0)} ({seg.percent.toFixed(1)}%)
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="KSMC_DashboardPage__chart-decision">
+            {moraRate > 10 ? (
+              <div className="KSMC_DashboardPage__banner KSMC_DashboardPage__banner--danger">
+                <span className="KSMC_DashboardPage__banner-title">Mora Crítica ({moraRate.toFixed(1)}%)</span>
+                <span className="KSMC_DashboardPage__banner-desc">
+                  La mora supera el límite seguro del 10%. <strong>Decisión requerida:</strong> Congelar la aprobación de nuevos préstamos de inmediato y reasignar cobradores para campañas agresivas de cobro.
+                </span>
+              </div>
+            ) : moraRate > 5 ? (
+              <div className="KSMC_DashboardPage__banner KSMC_DashboardPage__banner--warning">
+                <span className="KSMC_DashboardPage__banner-title">Mora Elevada ({moraRate.toFixed(1)}%)</span>
+                <span className="KSMC_DashboardPage__banner-desc">
+                  La mora está en zona de advertencia. <strong>Decisión sugerida:</strong> Exigir fiador con propiedad raíz para nuevos créditos y acortar plazos de pago.
+                </span>
+              </div>
+            ) : (
+              <div className="KSMC_DashboardPage__banner KSMC_DashboardPage__banner--success">
+                <span className="KSMC_DashboardPage__banner-title">Cartera Estable ({moraRate.toFixed(1)}%)</span>
+                <span className="KSMC_DashboardPage__banner-desc">
+                  Nivel de mora bajo control. <strong>Decisión sugerida:</strong> Mantener políticas actuales y evaluar expansión controlada de cartera.
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Chart 3: Risk rating exposure */}
+        <div className="KSMC_DashboardPage__chart-container">
+          <h2 className="KSMC_DashboardPage__subtitulo">Exposición de Riesgo por Calificación</h2>
+          <div className="KSMC_RiskProgress__list">
+            {sortedRiesgo.map((r, idx) => {
+              const pct = totalPending > 0 ? (r.total_pendiente / totalPending) * 100 : 0;
+              return (
+                <div className="KSMC_RiskProgress__item" key={idx}>
+                  <div className="KSMC_RiskProgress__header">
+                    <span className="KSMC_RiskProgress__label">{r.grupo}</span>
+                    <span className="KSMC_RiskProgress__value">${r.total_pendiente.toFixed(2)} ({pct.toFixed(1)}%)</span>
+                  </div>
+                  <div className="KSMC_RiskProgress__bar-bg">
+                    <div 
+                      className="KSMC_RiskProgress__bar-fill" 
+                      style={{ width: `${pct}%`, backgroundColor: r.color }} 
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="KSMC_DashboardPage__chart-decision">
+            {highRiskPercent > 30 ? (
+              <div className="KSMC_DashboardPage__banner KSMC_DashboardPage__banner--danger">
+                <span className="KSMC_DashboardPage__banner-title">Riesgo por Calificaciones ({highRiskPercent.toFixed(1)}%)</span>
+                <span className="KSMC_DashboardPage__banner-desc">
+                  Más del 30% de la deuda está en clientes con calificación menor a 5 o Sin Calificar. <strong>Decisión requerida:</strong> Suspender aprobaciones a clientes con calificación baja (menores a 5) y exigir fiador de bajo riesgo.
+                </span>
+              </div>
+            ) : (
+              <div className="KSMC_DashboardPage__banner KSMC_DashboardPage__banner--success">
+                <span className="KSMC_DashboardPage__banner-title">Riesgo Distribuido ({highRiskPercent.toFixed(1)}%)</span>
+                <span className="KSMC_DashboardPage__banner-desc">
+                  La mayoría del capital pendiente está en manos de clientes con excelente calificación (8-10). <strong>Decisión sugerida:</strong> Fidelizar clientes VIP ofreciendo tasas preferenciales para calificaciones mayores o iguales a 8.
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Chart 2: Cash Flow (full width) */}
+        <div className="KSMC_DashboardPage__chart-container KSMC_DashboardPage__chart-container--full">
+          <h2 className="KSMC_DashboardPage__subtitulo">Tendencia Mensual de Flujo de Caja (Últimos 6 Meses)</h2>
+          <div className="KSMC_BarChart__svg-wrapper">
+            <svg width="100%" height="100%" viewBox="0 0 520 220" preserveAspectRatio="none">
+              {/* Gridlines */}
+              <line x1="50" y1="30" x2="500" y2="30" stroke="#f0f0f0" strokeWidth="1" />
+              <line x1="50" y1="80" x2="500" y2="80" stroke="#f0f0f0" strokeWidth="1" />
+              <line x1="50" y1="130" x2="500" y2="130" stroke="#f0f0f0" strokeWidth="1" />
+              <line x1="50" y1="180" x2="500" y2="180" stroke="#cccccc" strokeWidth="1.5" />
+              
+              {/* Y Axis labels */}
+              <text x="40" y="34" fontSize="8" textAnchor="end" fill="#718096">${maxVal.toFixed(0)}</text>
+              <text x="40" y="109" fontSize="8" textAnchor="end" fill="#718096">${(maxVal/2).toFixed(0)}</text>
+              <text x="40" y="184" fontSize="8" textAnchor="end" fill="#718096">$0</text>
+
+              {/* Bars */}
+              {chartData.map((d, i) => {
+                const groupWidth = 430 / 6;
+                const groupX = 60 + i * groupWidth;
+                
+                // Heights
+                const hIng = (d.ingresos / maxVal) * 140;
+                const hEgr = (d.egresos / maxVal) * 140;
+                const hGas = (d.gastos / maxVal) * 140;
+
+                // Y coordinates
+                const yIng = 180 - hIng;
+                const yEgr = 180 - hEgr;
+                const yGas = 180 - hGas;
+
+                return (
+                  <g key={i}>
+                    {/* Ingresos bar (Green) */}
+                    <rect 
+                      x={groupX + 5} 
+                      y={yIng} 
+                      width="14" 
+                      height={hIng} 
+                      fill="#38a169" 
+                      className="KSMC_BarChart__bar"
+                    >
+                      <title>Ingresos: ${d.ingresos.toFixed(2)}</title>
+                    </rect>
+
+                    {/* Egresos bar (Disbursements, Blue) */}
+                    <rect 
+                      x={groupX + 22} 
+                      y={yEgr} 
+                      width="14" 
+                      height={hEgr} 
+                      fill="#e53e3e" 
+                      className="KSMC_BarChart__bar"
+                    >
+                      <title>Préstamos: ${d.egresos.toFixed(2)}</title>
+                    </rect>
+
+                    {/* Gastos bar (Yellow) */}
+                    <rect 
+                      x={groupX + 39} 
+                      y={yGas} 
+                      width="14" 
+                      height={hGas} 
+                      fill="#d69e2e" 
+                      className="KSMC_BarChart__bar"
+                    >
+                      <title>Gastos: ${d.gastos.toFixed(2)}</title>
+                    </rect>
+
+                    {/* Month Label */}
+                    <text 
+                      x={groupX + 29} 
+                      y="196" 
+                      fontSize="9" 
+                      fontWeight="600" 
+                      textAnchor="middle" 
+                      fill="#2d3748"
+                    >
+                      {getMesLabel(d.mes)}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+          
+          <div className="KSMC_BarChart__legend">
+            <div className="KSMC_BarChart__legend-item">
+              <span style={{ display: 'inline-block', width: 12, height: 12, backgroundColor: '#38a169', borderRadius: 2 }} />
+              <span>Ingresos (Cobros)</span>
+            </div>
+            <div className="KSMC_BarChart__legend-item">
+              <span style={{ display: 'inline-block', width: 12, height: 12, backgroundColor: '#e53e3e', borderRadius: 2 }} />
+              <span>Egresos (Préstamos Desembolsados)</span>
+            </div>
+            <div className="KSMC_BarChart__legend-item">
+              <span style={{ display: 'inline-block', width: 12, height: 12, backgroundColor: '#d69e2e', borderRadius: 2 }} />
+              <span>Gastos Operativos</span>
+            </div>
+          </div>
+
+          <div className="KSMC_DashboardPage__chart-decision" style={{ marginTop: '16px' }}>
+            {lastMonthBalance < 0 ? (
+              <div className="KSMC_DashboardPage__banner KSMC_DashboardPage__banner--danger">
+                <span className="KSMC_DashboardPage__banner-title">Déficit de Flujo de Caja (Último Mes)</span>
+                <span className="KSMC_DashboardPage__banner-desc">
+                  Las salidas por préstamos (${lastMonth.egresos.toFixed(2)}) y gastos (${lastMonth.gastos.toFixed(2)}) superaron los cobros (${lastMonth.ingresos.toFixed(2)}). <strong>Decisión requerida:</strong> Detener desembolsos mayores a $1,000 temporalmente y recortar gastos operativos del mes corriente.
+                </span>
+              </div>
+            ) : (
+              <div className="KSMC_DashboardPage__banner KSMC_DashboardPage__banner--success">
+                <span className="KSMC_DashboardPage__banner-title">Flujo Neto Positivo</span>
+                <span className="KSMC_DashboardPage__banner-desc">
+                  Los ingresos mensuales superaron los egresos. Superávit neto: +${lastMonthBalance.toFixed(2)}. <strong>Decisión sugerida:</strong> Reinvertir utilidades en préstamos a corto plazo (diarios/semanales) para maximizar la velocidad de retorno.
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function App() {
-  const [KSMC_modulo, KSMC_setModulo] = useState('personas');
+  const [KSMC_modulo, KSMC_setModulo] = useState('dashboard');
+  const [KSMC_toasts, KSMC_setToasts] = useState([]);
+
+  const KSMC_toast = (tipo, titulo, mensaje, modulo = 'default') => {
+    const id = Date.now() + Math.random();
+    const iconos = {
+      dashboard: '📈',
+      personas: '👤',
+      prestamos: '💼',
+      cuotas: '📅',
+      pagos: '🧾',
+      movimientos: '🔄',
+      gastos: '📉',
+      reportes: '📊',
+      default: '🔔'
+    };
+    
+    const nuevoToast = {
+      id,
+      tipo,
+      titulo,
+      mensaje,
+      icono: iconos[modulo] || iconos.default
+    };
+    
+    KSMC_setToasts(prev => [...prev, nuevoToast]);
+    
+    setTimeout(() => {
+      KSMC_setToasts(prev => prev.filter(t => t.id !== id));
+    }, 4500);
+  };
 
   const KSMC_render = () => {
     switch (KSMC_modulo) {
-      case 'personas': return <PersonasPage />;
-      case 'prestamos': return <PrestamosPage />;
-      case 'cuotas': return <CuotasPage />;
-      case 'pagos': return <PagosPage />;
-      case 'movimientos': return <MovimientosPage />;
-      case 'gastos': return <GastosPage />;
-      case 'reportes': return <ReportesPage />;
-      default: return <PersonasPage />;
+      case 'dashboard': return <DashboardPage KSMC_toast={KSMC_toast} />;
+      case 'personas': return <PersonasPage KSMC_toast={KSMC_toast} />;
+      case 'prestamos': return <PrestamosPage KSMC_toast={KSMC_toast} />;
+      case 'cuotas': return <CuotasPage KSMC_toast={KSMC_toast} />;
+      case 'pagos': return <PagosPage KSMC_toast={KSMC_toast} />;
+      case 'movimientos': return <MovimientosPage KSMC_toast={KSMC_toast} />;
+      case 'gastos': return <GastosPage KSMC_toast={KSMC_toast} />;
+      case 'reportes': return <ReportesPage KSMC_toast={KSMC_toast} />;
+      default: return <DashboardPage KSMC_toast={KSMC_toast} />;
     }
   };
 
@@ -879,6 +1604,20 @@ function App() {
     <div className="KSMC_PageLayout">
       <Sidebar KSMC_modulo={KSMC_modulo} KSMC_alCambiar={KSMC_setModulo} />
       <main className="KSMC_PageLayout__contenido">{KSMC_render()}</main>
+      
+      {/* Contenedor Global de Toasts */}
+      <div className="KSMC_ToastContainer">
+        {KSMC_toasts.map(t => (
+          <div key={t.id} className={`KSMC_Toast KSMC_Toast--${t.tipo}`}>
+            <div className="KSMC_Toast__icono">{t.icono}</div>
+            <div className="KSMC_Toast__contenido">
+              <div className="KSMC_Toast__titulo">{t.titulo}</div>
+              <div className="KSMC_Toast__mensaje">{t.mensaje}</div>
+            </div>
+            <button className="KSMC_Toast__cerrar" onClick={() => KSMC_setToasts(prev => prev.filter(x => x.id !== t.id))}>×</button>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

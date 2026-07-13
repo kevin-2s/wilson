@@ -79,13 +79,19 @@ const KSMC_cuotaModel = {
     await KSMC_pool.query(
       `UPDATE cuotas SET estado = 'vencida' WHERE estado = 'pendiente' AND fecha_pago < CURDATE()`
     );
+    await KSMC_pool.query(
+      `UPDATE prestamos p 
+       SET p.estado = 'en mora' 
+       WHERE p.estado = 'activo' 
+         AND EXISTS (SELECT 1 FROM cuotas c WHERE c.prestamo = p.id_prestamo AND c.estado = 'vencida')`
+    );
   },
 
   async KSMC_generarCuotas(KSMC_prestamoId, KSMC_cantidad, KSMC_valorCuota, KSMC_fechaInicio, KSMC_tipo, KSMC_intervaloDias) {
     const KSMC_cuotas = [];
     let KSMC_fecha = new Date(KSMC_fechaInicio);
 
-    for (let i = 1; i <= KSMC_cantidad; i++) {
+    for (let i = 1; i <= KSMC_cantidad; i++) { //para generar las cuotas
       const [KSMC_result] = await KSMC_pool.query(
         `INSERT INTO cuotas (fecha_pago, nro_cuota, valor, tipo, prestamo, estado) 
          VALUES (?, ?, ?, ?, ?, 'pendiente')`,

@@ -1,89 +1,125 @@
 .KSMC_Button {
   font-family: inherit;
   font-weight: 600;
-  border: none;
+  border: 1px solid transparent;
   cursor: pointer;
-  border-radius: var(--KSMC_radio-borde);
-  transition: all 0.2s ease;
+  border-radius: var(--KSMC_radio-borde, 8px);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .KSMC_Button:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: var(--KSMC_sombra-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
 }
 
 .KSMC_Button:disabled {
-  opacity: 0.5;
+  opacity: 0.6;
   cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
 }
 
 .KSMC_Button:active:not(:disabled) {
   transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
+/* Primario: Deep rich blue with gradient feel */
 .KSMC_Button--primario {
-  background-color: var(--KSMC_color-primario);
+  background: linear-gradient(135deg, var(--KSMC_color-primario) 0%, #1d4ed8 100%);
   color: var(--KSMC_color-blanco);
+  border: 1px solid var(--KSMC_color-primario);
 }
 
 .KSMC_Button--primario:hover:not(:disabled) {
-  background-color: var(--KSMC_color-secundario);
+  background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+  border-color: #1e3a8a;
+  box-shadow: 0 8px 16px rgba(30, 64, 175, 0.25);
 }
 
+/* Secundario: Accent color with modern outline/glow style */
 .KSMC_Button--secundario {
-  background-color: var(--KSMC_color-acento);
-  color: var(--KSMC_color-blanco);
+  background-color: transparent;
+  border: 1.5px solid var(--KSMC_color-acento, #3182ce);
+  color: var(--KSMC_color-acento, #3182ce);
 }
 
 .KSMC_Button--secundario:hover:not(:disabled) {
-  background-color: var(--KSMC_color-secundario);
+  background-color: var(--KSMC_color-acento, #3182ce);
+  color: var(--KSMC_color-blanco);
+  box-shadow: 0 8px 16px rgba(49, 130, 206, 0.2);
 }
 
+/* Exito: Radiant emerald green */
 .KSMC_Button--exito {
-  background-color: var(--KSMC_color-exito);
+  background: linear-gradient(135deg, var(--KSMC_color-exito, #38a169) 0%, #2f855a 100%);
   color: var(--KSMC_color-blanco);
 }
 
+.KSMC_Button--exito:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2f855a 0%, #22543d 100%);
+  box-shadow: 0 8px 16px rgba(56, 161, 105, 0.25);
+}
+
+/* Peligro: Vibrant crimson/red */
 .KSMC_Button--peligro {
-  background-color: var(--KSMC_color-peligro);
+  background: linear-gradient(135deg, var(--KSMC_color-peligro, #e53e3e) 0%, #c53030 100%);
   color: var(--KSMC_color-blanco);
 }
 
 .KSMC_Button--peligro:hover:not(:disabled) {
-  background-color: #c53030;
+  background: linear-gradient(135deg, #c53030 0%, #9b2c2c 100%);
+  box-shadow: 0 8px 16px rgba(229, 62, 62, 0.25);
 }
 
+/* Advertencia: Soft amber/orange */
 .KSMC_Button--advertencia {
-  background-color: var(--KSMC_color-advertencia);
+  background: linear-gradient(135deg, var(--KSMC_color-advertencia, #d69e2e) 0%, #b7791f 100%);
   color: var(--KSMC_color-blanco);
 }
 
-.KSMC_Button--texto {
-  background-color: transparent;
-  color: var(--KSMC_color-acento);
-  padding: 4px 8px;
+.KSMC_Button--advertencia:hover:not(:disabled) {
+  background: linear-gradient(135deg, #b7791f 0%, #975a16 100%);
+  box-shadow: 0 8px 16px rgba(214, 158, 46, 0.25);
 }
 
-.KSMC_Button--texto:hover:not(:disabled) {
-  background-color: rgba(49, 130, 206, 0.1);
+/* Texto: Clean link button with background highlight on hover */
+.KSMC_Button--texto {
+  background-color: transparent;
+  color: var(--KSMC_color-acento, #3182ce);
+  padding: 4px 10px;
   box-shadow: none;
 }
 
+.KSMC_Button--texto:hover:not(:disabled) {
+  background-color: rgba(49, 130, 206, 0.08);
+  box-shadow: none;
+  transform: none;
+}
+
+/* Tamaños */
 .KSMC_Button--pequeno {
-  padding: 6px 12px;
-  font-size: 0.85rem;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  border-radius: 6px;
 }
 
 .KSMC_Button--mediano {
-  padding: 10px 20px;
-  font-size: 0.95rem;
+  padding: 10px 22px;
+  font-size: 0.9rem;
+  border-radius: 8px;
 }
 
 .KSMC_Button--grande {
-  padding: 14px 28px;
-  font-size: 1.1rem;
+  padding: 14px 30px;
+  font-size: 1.05rem;
+  border-radius: 10px;
 }

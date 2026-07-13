@@ -91,31 +91,47 @@
 }
 
 .KSMC_PersonaTable__btn {
-  padding: 6px 12px;
-  border: none;
+  padding: 6px 14px;
+  border: 1.5px solid transparent;
   border-radius: 6px;
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.KSMC_PersonaTable__btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.KSMC_PersonaTable__btn:active {
+  transform: translateY(1px) scale(0.97);
 }
 
 .KSMC_PersonaTable__btn--editar {
-  background-color: rgba(49, 130, 206, 0.1);
-  color: var(--KSMC_color-acento);
+  background-color: transparent;
+  border-color: var(--KSMC_color-acento, #3182ce);
+  color: var(--KSMC_color-acento, #3182ce);
 }
 
 .KSMC_PersonaTable__btn--editar:hover {
-  background-color: var(--KSMC_color-acento);
+  background-color: var(--KSMC_color-acento, #3182ce);
   color: var(--KSMC_color-blanco);
+  box-shadow: 0 8px 16px rgba(49, 130, 206, 0.25);
 }
 
 .KSMC_PersonaTable__btn--eliminar {
-  background-color: rgba(229, 62, 62, 0.1);
-  color: var(--KSMC_color-peligro);
+  background-color: transparent;
+  border-color: var(--KSMC_color-peligro, #e53e3e);
+  color: var(--KSMC_color-peligro, #e53e3e);
 }
 
 .KSMC_PersonaTable__btn--eliminar:hover {
-  background-color: var(--KSMC_color-peligro);
+  background-color: var(--KSMC_color-peligro, #e53e3e);
   color: var(--KSMC_color-blanco);
+  box-shadow: 0 8px 16px rgba(229, 62, 62, 0.25);
 }

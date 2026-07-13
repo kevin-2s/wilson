@@ -44,7 +44,13 @@ const KSMC_PersonaForm = ({
 
   const KSMC_alCambiarCampo = (e) => {
     const { name, value } = e.target;
-    KSMC_setFormulario((prev) => ({ ...prev, [name]: value }));
+    let finalValue = value;
+    if (name === 'identificacion' || name === 'telefono') {
+      finalValue = value.replace(/\D/g, ''); // numbers only
+    } else if (name === 'nombres') {
+      finalValue = value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/g, ''); // letters and spaces only
+    }
+    KSMC_setFormulario((prev) => ({ ...prev, [name]: finalValue }));
     if (KSMC_errores[name]) {
       KSMC_setErrores((prev) => ({ ...prev, [name]: '' }));
     }
@@ -140,10 +146,14 @@ const KSMC_PersonaForm = ({
       <div className="KSMC_PersonaForm__fila">
         <div className="KSMC_PersonaForm__grupo">
           <KSMC_Label KSMC_para="calificacion">Calificacion</KSMC_Label>
-          <KSMC_Input
+          <KSMC_Select
             KSMC_nombre="calificacion"
             KSMC_valor={KSMC_formulario.calificacion}
-            KSMC_placeholder="Ej: Buena, Regular"
+            KSMC_opciones={Array.from({ length: 10 }, (_, i) => ({
+              valor: (i + 1).toString(),
+              etiqueta: (i + 1).toString()
+            }))}
+            KSMC_placeholder="Sin calificar"
             KSMC_alCambiar={KSMC_alCambiarCampo}
           />
         </div>

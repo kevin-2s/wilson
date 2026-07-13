@@ -3,6 +3,31 @@ const KSMC_movimientoModel = require('../models/KSMC_movimientoModel');
 
 const KSMC_estadosValidos = ['pendiente', 'pagada', 'vencida'];
 
+async function KSMC_recalcularEstadoPrestamo(KSMC_prestamoId) {
+  const KSMC_prestamoModel = require('../models/KSMC_prestamoModel');
+  const KSMC_cuotas = await KSMC_cuotaModel.KSMC_obtenerPorPrestamo(KSMC_prestamoId);
+  if (KSMC_cuotas.length === 0) return;
+
+  const totalCuotas = KSMC_cuotas.length;
+  const pagadas = KSMC_cuotas.filter(c => c.estado === 'pagada').length;
+  const vencidas = KSMC_cuotas.filter(c => c.estado === 'vencida').length;
+
+  let nuevoEstado = 'activo';
+  if (pagadas === totalCuotas) {
+    nuevoEstado = 'finalizado';
+  } else if (vencidas > 0) {
+    nuevoEstado = 'en mora';
+  } else {
+    const hoy = new Date().toISOString().split('T')[0];
+    const tieneVencidasOcultas = KSMC_cuotas.some(c => c.estado === 'pendiente' && c.fecha_pago < hoy);
+    if (tieneVencidasOcultas) {
+      nuevoEstado = 'en mora';
+    }
+  }
+
+  await KSMC_prestamoModel.KSMC_actualizarEstado(KSMC_prestamoId, nuevoEstado);
+}
+
 const KSMC_cuotaController = {
   async KSMC_obtenerTodas(KSMC_req, KSMC_res) {
     try {
@@ -73,6 +98,8 @@ const KSMC_cuotaController = {
         KSMC_movimientoId
       );
 
+      await KSMC_recalcularEstadoPrestamo(KSMC_cuota.prestamo);
+
       const KSMC_cuotaActualizada = await KSMC_cuotaModel.KSMC_obtenerPorId(KSMC_id);
 
       KSMC_res.status(200).json({
@@ -111,6 +138,8 @@ const KSMC_cuotaController = {
         KSMC_movimiento: null,
         KSMC_fechaRecaudo: null
       });
+
+      await KSMC_recalcularEstadoPrestamo(KSMC_cuotaExistente.prestamo);
 
       const KSMC_cuotaActualizada = await KSMC_cuotaModel.KSMC_obtenerPorId(KSMC_id);
 

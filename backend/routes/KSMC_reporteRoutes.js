@@ -9,5 +9,7 @@ KSMC_router.get('/KSMC-reportes/mora', KSMC_reporteController.KSMC_creditosEnMor
 KSMC_router.get('/KSMC-reportes/total-prestado', KSMC_reporteController.KSMC_totalPrestado);
 KSMC_router.get('/KSMC-reportes/total-recaudado', KSMC_reporteController.KSMC_totalRecaudado);
 KSMC_router.get('/KSMC-reportes/cartera-pendiente', KSMC_reporteController.KSMC_carteraPendiente);
+KSMC_router.get('/KSMC-reportes/pdf', KSMC_reporteController.KSMC_descargarPDF);
+KSMC_router.get('/KSMC-reportes/dashboard', KSMC_reporteController.KSMC_obtenerDashboard);
 
 module.exports = KSMC_router;
