@@ -88,21 +88,6 @@ DB_PASS=tu_password
 DB_NAME=ksmc_creditos
 PORT=3001
 ```
-
-## Modulos Completados
-
-| Modulo | Backend | Frontend | Estado |
-|--------|---------|----------|--------|
-| 1. Gestion de Personas | ✅ | ✅ | Completo |
-| 2. Gestion de Prestamos | ✅ | ✅ | Completo |
-| 3. Gestion de Cuotas | ✅ | ✅ | Completo |
-| 4. Registro de Pagos | ✅ | ✅ | Completo |
-| 5. Gestion de Movimientos | ✅ | ✅ | Completo |
-| 6. Gestion de Gastos | ✅ | ✅ | Completo |
-| 7. Reportes | ✅ | ✅ | Completo |
-
-**Todos los modulos estan completos.** No faltan modulos.
-
 ## API Endpoints
 
 ### Personas
@@ -169,7 +154,3 @@ PORT=3001
 | GET | /api/KSMC-reportes/total-prestado | Total prestado |
 | GET | /api/KSMC-reportes/total-recaudado | Total recaudado |
 | GET | /api/KSMC-reportes/cartera-pendiente | Cartera pendiente |
-
-## Convencion de Nombres
-
-Todas las variables, funciones, rutas, controladores y modelos usan el prefijo **KSMC**.
