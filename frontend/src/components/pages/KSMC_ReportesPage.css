@@ -27,12 +27,6 @@
   border: 1px solid rgba(229, 62, 62, 0.3);
 }
 
-.KSMC_ReportesPage__seccion-filtros {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-bottom: 30px;
-}
 
 .KSMC_ReportesPage__filtro {
   flex: 1;
@@ -44,9 +38,6 @@
   margin-bottom: 0;
 }
 
-.KSMC_ReportesPage__filtro-pdf {
-  border-left: 4px solid var(--KSMC_color-secundario);
-}
 
 .KSMC_ReportesPage__filtro-filas {
   display: flex;
@@ -188,11 +179,168 @@
   color: var(--KSMC_color-primario);
 }
 
-.KSMC_ReportesPage__cargando {
-  text-align: center;
-  padding: 60px;
-  font-size: 1.2rem;
+.KSMC_ReportesPage__seccion-titulo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--KSMC_color-primario);
+  margin: 28px 0 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Opciones de reportes en pantalla (cards seleccionables) */
+.KSMC_ReportesPage__opciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.KSMC_ReportesPage__opcion {
+  text-align: left;
+  cursor: pointer;
+  background: var(--KSMC_color-blanco);
+  border: 2px solid var(--KSMC_color-borde);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  box-shadow: var(--KSMC_sombra);
+}
+
+.KSMC_ReportesPage__opcion:hover {
+  border-color: var(--KSMC_color-acento);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.KSMC_ReportesPage__opcion--activa {
+  border-color: var(--KSMC_color-primario);
+  background: linear-gradient(135deg, #ebf4ff, #ffffff);
+  box-shadow: 0 10px 22px rgba(30, 64, 175, 0.18);
+}
+
+.KSMC_ReportesPage__opcion-icono {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.KSMC_ReportesPage__opcion-titulo {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--KSMC_color-primario);
+}
+
+.KSMC_ReportesPage__opcion-desc {
+  font-size: 0.82rem;
   color: var(--KSMC_color-texto-claro);
+  line-height: 1.4;
+}
+
+/* Panel contenedor de resultados */
+.KSMC_ReportesPage__panel {
+  background: var(--KSMC_color-blanco);
+  border-radius: var(--KSMC_radio-borde);
+  box-shadow: var(--KSMC_sombra);
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.KSMC_ReportesPage__vacio {
+  text-align: center;
+  color: var(--KSMC_color-texto-claro);
+  padding: 24px;
+  font-size: 0.95rem;
+}
+
+/* Tarjetas de descarga PDF */
+.KSMC_ReportesPage__panel-pdf {
+  margin-top: 4px;
+}
+
+.KSMC_ReportesPage__ayuda {
+  font-size: 0.85rem;
+  color: var(--KSMC_color-texto-claro);
+  margin: -8px 0 16px;
+}
+
+.KSMC_ReportesPage__tarjetas-pdf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.KSMC_ReportesPage__tarjeta-pdf {
+  background: var(--KSMC_color-blanco);
+  border: 2px solid var(--KSMC_color-borde);
+  border-radius: 14px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--KSMC_sombra);
+}
+
+.KSMC_ReportesPage__tarjeta-pdf:hover {
+  border-color: var(--KSMC_color-acento);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.KSMC_ReportesPage__tarjeta-pdf--activa {
+  border-color: var(--KSMC_color-primario);
+  background: linear-gradient(135deg, #ebf4ff, #ffffff);
+  box-shadow: 0 12px 24px rgba(30, 64, 175, 0.2);
+}
+
+.KSMC_ReportesPage__tarjeta-icono {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.KSMC_ReportesPage__tarjeta-titulo {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--KSMC_color-primario);
+  margin: 0;
+}
+
+.KSMC_ReportesPage__tarjeta-desc {
+  font-size: 0.8rem;
+  color: var(--KSMC_color-texto-claro);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.KSMC_ReportesPage__tarjeta-cuerpo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--KSMC_color-borde);
+}
+
+.KSMC_ReportesPage__tarjeta-cuerpo .KSMC_Input,
+.KSMC_ReportesPage__tarjeta-cuerpo .KSMC_Select {
+  width: 100%;
+}
+
+.KSMC_ReportesPage__tarjeta-boton {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .KSMC_ReportesPage__opciones { grid-template-columns: 1fr; }
+  .KSMC_ReportesPage__tarjetas-pdf { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 768px) {

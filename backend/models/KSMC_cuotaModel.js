@@ -7,7 +7,7 @@ const KSMC_cuotaModel = {
        FROM cuotas c
        JOIN prestamos p ON c.prestamo = p.id_prestamo
        JOIN personas pe ON p.persona = pe.id_persona
-       ORDER BY c.fecha_pago ASC`
+       ORDER BY p.id_prestamo DESC, c.nro_cuota ASC`
     );
     return KSMC_rows;
   },
@@ -21,6 +21,19 @@ const KSMC_cuotaModel = {
        WHERE c.prestamo = ?
        ORDER BY c.nro_cuota ASC`,
       [KSMC_prestamoId]
+    );
+    return KSMC_rows;
+  },
+
+  async KSMC_obtenerPorPersona(KSMC_personaId) {
+    const [KSMC_rows] = await KSMC_pool.query(
+      `SELECT c.*, p.id_prestamo, pe.nombres as nombre_persona, pe.identificacion as identificacion_persona
+       FROM cuotas c
+       JOIN prestamos p ON c.prestamo = p.id_prestamo
+       JOIN personas pe ON p.persona = pe.id_persona
+       WHERE p.persona = ?
+       ORDER BY p.id_prestamo DESC, c.nro_cuota ASC`,
+      [KSMC_personaId]
     );
     return KSMC_rows;
   },

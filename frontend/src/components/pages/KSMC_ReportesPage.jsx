@@ -8,10 +8,6 @@ const KSMC_ReportesPage = () => {
   const [KSMC_mora, KSMC_setMora] = useState([]);
   const [KSMC_cargando, KSMC_setCargando] = useState(true);
   const [KSMC_mensaje, KSMC_setMensaje] = useState(null);
-  const [KSMC_fechas, KSMC_setFechas] = useState({
-    KSMC_fechaInicio: new Date(new Date().getFullYear(), 0, 1).toISOString().split('T')[0],
-    KSMC_fechaFin: new Date().toISOString().split('T')[0]
-  });
 
   // PDF report state variables
   const [KSMC_pdfTipo, KSMC_setPdfTipo] = useState('diario');
@@ -25,9 +21,11 @@ const KSMC_ReportesPage = () => {
 
   const KSMC_cargarReportes = async () => {
     try {
+      const KSMC_fechaInicio = new Date(new Date().getFullYear(), 0, 1).toISOString().split('T')[0];
+      const KSMC_fechaFin = new Date().toISOString().split('T')[0];
       const [KSMC_resumenData, KSMC_flujoData, KSMC_moraData, KSMC_personasData] = await Promise.all([
-        KSMC_apiClient.KSMC_obtener('/KSMC-reportes/resumen'),
-        KSMC_apiClient.KSMC_obtener(`/KSMC-reportes/flujo-caja?KSMC_fechaInicio=${KSMC_fechas.KSMC_fechaInicio}&KSMC_fechaFin=${KSMC_fechas.KSMC_fechaFin}`),
+      KSMC_apiClient.KSMC_obtener('/KSMC-reportes/resumen'),
+      KSMC_apiClient.KSMC_obtener(`/KSMC-reportes/flujo-caja?KSMC_fechaInicio=${KSMC_fechaInicio}&KSMC_fechaFin=${KSMC_fechaFin}`),
         KSMC_apiClient.KSMC_obtener('/KSMC-reportes/mora'),
         KSMC_apiClient.KSMC_obtener('/KSMC-personas')
       ]);
@@ -40,12 +38,6 @@ const KSMC_ReportesPage = () => {
     } finally {
       KSMC_setCargando(false);
     }
-  };
-
-  const KSMC_alConsultar = (e) => {
-    e.preventDefault();
-    KSMC_setCargando(true);
-    KSMC_cargarReportes();
   };
 
   const KSMC_descargarPDF = (e) => {
@@ -80,23 +72,7 @@ const KSMC_ReportesPage = () => {
         </div>
       )}
 
-      <div className="KSMC_ReportesPage__seccion-filtros">
-        <form className="KSMC_ReportesPage__filtro" onSubmit={KSMC_alConsultar}>
-          <h2 className="KSMC_ReportesPage__subtitulo">Consulta de Pantalla</h2>
-          <div className="KSMC_ReportesPage__filtro-filas">
-            <div className="KSMC_ReportesPage__grupo">
-              <label className="KSMC_Label">Fecha Inicio</label>
-              <input type="date" value={KSMC_fechas.KSMC_fechaInicio} onChange={(e) => KSMC_setFechas((p) => ({ ...p, KSMC_fechaInicio: e.target.value }))} className="KSMC_Input" />
-            </div>
-            <div className="KSMC_ReportesPage__grupo">
-              <label className="KSMC_Label">Fecha Fin</label>
-              <input type="date" value={KSMC_fechas.KSMC_fechaFin} onChange={(e) => KSMC_setFechas((p) => ({ ...p, KSMC_fechaFin: e.target.value }))} className="KSMC_Input" />
-            </div>
-            <button type="submit" className="KSMC_Button KSMC_Button--primario KSMC_Button--mediano">Consultar</button>
-          </div>
-        </form>
-
-        <form className="KSMC_ReportesPage__filtro KSMC_ReportesPage__filtro-pdf" onSubmit={KSMC_descargarPDF}>
+      <form className="KSMC_ReportesPage__filtro" onSubmit={KSMC_descargarPDF}>
           <h2 className="KSMC_ReportesPage__subtitulo">Descarga de Reportes PDF</h2>
           <div className="KSMC_ReportesPage__filtro-filas">
             <div className="KSMC_ReportesPage__grupo">
@@ -184,7 +160,6 @@ const KSMC_ReportesPage = () => {
             </button>
           </div>
         </form>
-      </div>
 
       {KSMC_resumen && (
         <div className="KSMC_ReportesPage__grid">

@@ -24,6 +24,14 @@ const KSMC_personaModel = {
     return KSMC_rows[0] || null;
   },
 
+  async KSMC_obtenerPorIdentificacionSinEstado(KSMC_identificacion) {
+    const [KSMC_rows] = await KSMC_pool.query(
+      'SELECT * FROM personas WHERE identificacion = ?',
+      [KSMC_identificacion]
+    );
+    return KSMC_rows[0] || null;
+  },
+
   async KSMC_crear(KSMC_datos) {
     const {
       KSMC_identificacion,
@@ -65,24 +73,39 @@ const KSMC_personaModel = {
       KSMC_telefono,
       KSMC_calificacion,
       KSMC_rol,
-      KSMC_observacion
+      KSMC_observacion,
+      KSMC_password
     } = KSMC_datos;
 
+    const KSMC_campos = [
+      'identificacion = ?',
+      'nombres = ?',
+      'direccion = ?',
+      'telefono = ?',
+      'calificacion = ?',
+      'rol = ?',
+      'observacion = ?'
+    ];
+    const KSMC_valores = [
+      KSMC_identificacion,
+      KSMC_nombres,
+      KSMC_direccion || '',
+      KSMC_telefono,
+      KSMC_calificacion || '',
+      KSMC_rol,
+      KSMC_observacion || ''
+    ];
+
+    if (KSMC_password) {
+      KSMC_campos.push('password = ?');
+      KSMC_valores.push(KSMC_password);
+    }
+
+    KSMC_valores.push(KSMC_id);
+
     await KSMC_pool.query(
-      `UPDATE personas 
-       SET identificacion = ?, nombres = ?, direccion = ?, telefono = ?, 
-           calificacion = ?, rol = ?, observacion = ? 
-       WHERE id_persona = ?`,
-      [
-        KSMC_identificacion,
-        KSMC_nombres,
-        KSMC_direccion || '',
-        KSMC_telefono,
-        KSMC_calificacion || '',
-        KSMC_rol,
-        KSMC_observacion || '',
-        KSMC_id
-      ]
+      `UPDATE personas SET ${KSMC_campos.join(', ')} WHERE id_persona = ?`,
+      KSMC_valores
     );
   },
 

@@ -8,6 +8,7 @@ const KSMC_cuotaRoutes = require('./routes/KSMC_cuotaRoutes');
 const KSMC_movimientoRoutes = require('./routes/KSMC_movimientoRoutes');
 const KSMC_gastoRoutes = require('./routes/KSMC_gastoRoutes');
 const KSMC_reporteRoutes = require('./routes/KSMC_reporteRoutes');
+const KSMC_authRoutes = require('./routes/KSMC_authRoutes');
 
 const KSMC_app = express();
 const KSMC_port = process.env.PORT || 3001;
@@ -22,6 +23,7 @@ KSMC_app.use('/api', KSMC_cuotaRoutes);
 KSMC_app.use('/api', KSMC_movimientoRoutes);
 KSMC_app.use('/api', KSMC_gastoRoutes);
 KSMC_app.use('/api', KSMC_reporteRoutes);
+KSMC_app.use('/api', KSMC_authRoutes);
 
 KSMC_app.get('/', (KSMC_req, KSMC_res) => {
   KSMC_res.json({

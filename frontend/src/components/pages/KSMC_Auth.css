@@ -1,0 +1,257 @@
+/* ===== Login ===== */
+.KSMC_Login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--KSMC_color-primario) 0%, var(--KSMC_color-secundario) 100%);
+  padding: 24px;
+}
+
+.KSMC_Login__form {
+  background: var(--KSMC_color-blanco);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  padding: 44px 40px 40px;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.KSMC_Login__form::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--KSMC_color-acento), var(--KSMC_color-secundario));
+}
+
+.KSMC_Login__logo {
+  text-align: center;
+  margin-bottom: 2px;
+}
+
+.KSMC_Login__logo h1 {
+  font-size: 2.6rem;
+  color: var(--KSMC_color-primario);
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+.KSMC_Login__logo span {
+  font-size: 0.8rem;
+  color: var(--KSMC_color-texto-claro);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.KSMC_Login__titulo {
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--KSMC_color-texto);
+  margin: 0;
+}
+
+.KSMC_Login__grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.KSMC_Login__grupo .KSMC_Label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--KSMC_color-texto);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Campos grandes y modernos */
+.KSMC_Login__input.KSMC_Input {
+  width: 100%;
+  padding: 15px 18px;
+  font-size: 1.05rem;
+  font-family: inherit;
+  border: 2px solid var(--KSMC_color-borde);
+  border-radius: 12px;
+  background-color: #f8fafc;
+  color: var(--KSMC_color-texto);
+  transition: all 0.2s ease;
+}
+
+.KSMC_Login__input.KSMC_Input:focus {
+  outline: none;
+  border-color: var(--KSMC_color-acento);
+  background-color: var(--KSMC_color-blanco);
+  box-shadow: 0 0 0 4px rgba(49, 130, 206, 0.18);
+}
+
+.KSMC_Login__input.KSMC_Input::placeholder {
+  color: #a0aec0;
+}
+
+/* Notificacion de error con estilo */
+.KSMC_Login__error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fef2f2;
+  border: 1px solid #feb2b2;
+  border-left: 4px solid var(--KSMC_color-peligro);
+  color: #9b2c2c;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: left;
+  animation: KSMC_loginErrorIn 0.25s ease;
+}
+
+.KSMC_Login__error-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--KSMC_color-peligro);
+  color: #fff;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+@keyframes KSMC_loginErrorIn {
+  from { transform: translateY(-6px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Boton de ingresar prominente */
+.KSMC_Login__boton {
+  width: 100%;
+  padding: 15px 24px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 12px;
+  margin-top: 4px;
+}
+
+.KSMC_Login__boton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(30, 64, 175, 0.3);
+}
+
+/* ===== Sidebar usuario ===== */
+.KSMC_PageLayout__usuario {
+  margin-top: auto;
+  padding: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.KSMC_PageLayout__usuario-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.KSMC_PageLayout__usuario-nombre {
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.KSMC_PageLayout__usuario-rol {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #cbd5e0;
+  font-weight: 700;
+}
+
+.KSMC_PageLayout__usuario-rol--administrador { color: #68d391; }
+.KSMC_PageLayout__usuario-rol--cobrador { color: #63b3ed; }
+.KSMC_PageLayout__usuario-rol--cliente { color: #f6ad55; }
+
+.KSMC_PageLayout__cerrar {
+  align-self: stretch;
+  width: 100%;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 9px 14px;
+  margin-top: 2px;
+  transition: all 0.2s ease;
+}
+
+.KSMC_PageLayout__cerrar:hover:not(:disabled) {
+  background-color: rgba(229, 62, 62, 0.18);
+  border-color: rgba(229, 62, 62, 0.5);
+  color: #fed7d7 !important;
+  transform: none;
+}
+
+/* ===== Cliente Dashboard ===== */
+.KSMC_ClienteDashboard {
+  padding: 8px 0;
+}
+
+.KSMC_ClienteDashboard__titulo {
+  font-size: 1.6rem;
+  color: var(--KSMC_color-primario);
+  margin-bottom: 4px;
+}
+
+.KSMC_ClienteDashboard__subtitulo {
+  color: var(--KSMC_color-texto-claro);
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.KSMC_ClienteDashboard__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.KSMC_ClienteDashboard__card {
+  background: var(--KSMC_color-blanco);
+  border-radius: var(--KSMC_radio-borde);
+  box-shadow: var(--KSMC_sombra);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 5px solid var(--KSMC_color-acento);
+}
+
+.KSMC_ClienteDashboard__card--pendiente {
+  border-left-color: var(--KSMC_color-advertencia);
+}
+
+.KSMC_ClienteDashboard__numero {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--KSMC_color-texto);
+}
+
+.KSMC_ClienteDashboard__label {
+  font-size: 0.8rem;
+  color: var(--KSMC_color-texto-claro);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}

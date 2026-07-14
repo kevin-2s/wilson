@@ -8,7 +8,12 @@ const KSMC_estadosValidos = ['activo', 'finalizado', 'en mora'];
 const KSMC_prestamoController = {
   async KSMC_obtenerTodos(KSMC_req, KSMC_res) {
     try {
-      const KSMC_prestamos = await KSMC_prestamoModel.KSMC_obtenerTodos();
+      let KSMC_prestamos;
+      if (KSMC_req.KSMC_usuario && KSMC_req.KSMC_usuario.rol === 'Cliente') {
+        KSMC_prestamos = await KSMC_prestamoModel.KSMC_filtrarPorPersona(KSMC_req.KSMC_usuario.id_persona);
+      } else {
+        KSMC_prestamos = await KSMC_prestamoModel.KSMC_obtenerTodos();
+      }
       KSMC_res.status(200).json(KSMC_prestamos);
     } catch (KSMC_error) {
       console.error('KSMC_error al obtener prestamos:', KSMC_error);
@@ -23,6 +28,11 @@ const KSMC_prestamoController = {
 
       if (!KSMC_prestamo) {
         return KSMC_res.status(404).json({ KSMC_error: 'Prestamo no encontrado' });
+      }
+
+      if (KSMC_req.KSMC_usuario && KSMC_req.KSMC_usuario.rol === 'Cliente'
+          && KSMC_prestamo.persona !== KSMC_req.KSMC_usuario.id_persona) {
+        return KSMC_res.status(403).json({ KSMC_error: 'No tiene permiso para ver este prestamo.' });
       }
 
       KSMC_res.status(200).json(KSMC_prestamo);

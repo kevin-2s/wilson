@@ -32,7 +32,14 @@ const KSMC_cuotaController = {
   async KSMC_obtenerTodas(KSMC_req, KSMC_res) {
     try {
       await KSMC_cuotaModel.KSMC_actualizarVencidas();
-      const KSMC_cuotas = await KSMC_cuotaModel.KSMC_obtenerTodas();
+
+      let KSMC_cuotas;
+      if (KSMC_req.KSMC_usuario && KSMC_req.KSMC_usuario.rol === 'Cliente') {
+        KSMC_cuotas = await KSMC_cuotaModel.KSMC_obtenerPorPersona(KSMC_req.KSMC_usuario.id_persona);
+      } else {
+        KSMC_cuotas = await KSMC_cuotaModel.KSMC_obtenerTodas();
+      }
+
       KSMC_res.status(200).json(KSMC_cuotas);
     } catch (KSMC_error) {
       console.error('KSMC_error al obtener cuotas:', KSMC_error);
